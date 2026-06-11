@@ -1,0 +1,1620 @@
+﻿<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <title>Simulatore d'esame | Diritto canonico</title>
+  <style>
+:root {
+  --ink: #15243a;
+  --ink-soft: #526071;
+  --paper: #f6f3ec;
+  --paper-strong: #fffdf8;
+  --line: #d9d4c8;
+  --gold: #ba8d3b;
+  --gold-soft: #f2e6cc;
+  --wine: #7c2738;
+  --wine-dark: #581a28;
+  --green: #26715c;
+  --green-soft: #e2f1eb;
+  --red: #a23a45;
+  --red-soft: #f7e7e8;
+  --shadow: 0 18px 55px rgba(21, 36, 58, 0.11);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 2%, rgba(186, 141, 59, 0.13), transparent 28rem),
+    linear-gradient(180deg, #faf8f2 0, var(--paper) 55%, #efebe2 100%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+select,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.site-header,
+.site-footer,
+#app {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.site-header {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--wine);
+  border-radius: 50% 50% 50% 8px;
+  box-shadow: 0 8px 22px rgba(124, 39, 56, 0.22);
+  font: 700 0.8rem/1 Georgia, serif;
+  letter-spacing: 0.09em;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.07rem;
+}
+
+.brand small {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+
+.ghost-button,
+.secondary-button,
+.icon-button {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.74);
+}
+
+.ghost-button,
+.secondary-button {
+  min-height: 43px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.ghost-button:hover,
+.secondary-button:hover {
+  border-color: var(--gold);
+  background: var(--paper-strong);
+}
+
+#app {
+  min-height: calc(100vh - 190px);
+  padding: 36px 0 60px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 38px;
+  align-items: center;
+  padding: 46px 0 26px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--wine);
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  max-width: 780px;
+  margin: 14px 0 20px;
+  font-size: clamp(2.55rem, 7vw, 5.5rem);
+  line-height: 0.97;
+  letter-spacing: -0.045em;
+}
+
+.hero-copy {
+  max-width: 690px;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.75;
+}
+
+.source-badge {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 8px 12px;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.57);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.source-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.start-panel,
+.question-card,
+.result-card,
+.history-panel {
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(217, 212, 200, 0.88);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.start-panel {
+  padding: clamp(24px, 4vw, 34px);
+}
+
+.start-panel h2 {
+  margin: 8px 0 24px;
+  font-size: 1.8rem;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 800;
+  font-size: 0.83rem;
+}
+
+.field select {
+  width: 100%;
+  height: 52px;
+  padding: 0 42px 0 15px;
+  color: var(--ink);
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+}
+
+.field select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(186, 141, 59, 0.12);
+}
+
+.primary-button {
+  min-height: 52px;
+  padding: 0 24px;
+  color: #fff;
+  background: var(--wine);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(124, 39, 56, 0.22);
+  font-weight: 850;
+}
+
+.primary-button:hover {
+  background: var(--wine-dark);
+  transform: translateY(-1px);
+}
+
+.primary-button.wide {
+  width: 100%;
+}
+
+.score-key {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 24px;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.score-key div {
+  padding: 14px 8px;
+  text-align: center;
+  background: var(--paper-strong);
+}
+
+.score-key strong,
+.score-key span {
+  display: block;
+}
+
+.score-key strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+}
+
+.score-key span {
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.stat-card {
+  min-height: 122px;
+  padding: 20px;
+  background: rgba(255, 253, 248, 0.68);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.stat-card span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 10px;
+  font: 700 2rem/1 Georgia, serif;
+}
+
+.exam-shell {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.exam-sidebar {
+  position: sticky;
+  top: 18px;
+  padding: 20px;
+  background: var(--ink);
+  border-radius: 18px;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.exam-sidebar h2 {
+  margin: 8px 0 4px;
+  font-size: 1.4rem;
+}
+
+.exam-meta {
+  color: #bfc8d3;
+  font-size: 0.78rem;
+}
+
+.timer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.timer span {
+  color: #cbd2da;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.timer strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+}
+
+.timer.danger strong {
+  color: #ffb9bf;
+}
+
+.question-map {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.question-map button {
+  aspect-ratio: 1;
+  color: #dce2e9;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.question-map button.answered {
+  color: var(--ink);
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
+.exam-main {
+  min-width: 0;
+}
+
+.exam-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.exam-heading h1 {
+  margin: 8px 0 0;
+  font-size: clamp(2.1rem, 4.5vw, 3.7rem);
+}
+
+.progress-copy {
+  color: var(--ink-soft);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.question-card {
+  margin-bottom: 18px;
+  padding: clamp(22px, 4vw, 34px);
+  scroll-margin-top: 18px;
+}
+
+.question-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+  color: var(--wine);
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lesson-pill {
+  padding: 5px 9px;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border-radius: 999px;
+  font-size: 0.68rem;
+}
+
+.question-card h3 {
+  margin-bottom: 21px;
+  font-size: clamp(1.15rem, 2.3vw, 1.45rem);
+  line-height: 1.42;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffefa;
+  line-height: 1.55;
+  transition: 150ms ease;
+}
+
+.option:hover {
+  border-color: #b6aa92;
+  transform: translateX(2px);
+}
+
+.option input {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--wine);
+}
+
+.option:has(input:checked) {
+  border-color: var(--wine);
+  background: #fbf3f4;
+  box-shadow: 0 0 0 3px rgba(124, 39, 56, 0.07);
+}
+
+.question-card.correct {
+  border-color: #83b7a7;
+}
+
+.question-card.incorrect {
+  border-color: #d7a0a6;
+}
+
+.option.correct-answer {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.option.wrong-answer {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+.open-textarea {
+  width: 100%;
+  min-height: 190px;
+  resize: vertical;
+  padding: 16px;
+  color: var(--ink);
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  line-height: 1.6;
+}
+
+.open-textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(186, 141, 59, 0.12);
+}
+
+.text-counter {
+  margin: 8px 2px 0;
+  color: var(--ink-soft);
+  text-align: right;
+  font-size: 0.73rem;
+}
+
+.submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 28px;
+  padding: 22px;
+  background: var(--ink);
+  border-radius: 16px;
+  color: #fff;
+}
+
+.submit-bar p {
+  margin: 0;
+  color: #cbd2da;
+  font-size: 0.86rem;
+}
+
+.results-hero {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+  margin-bottom: 26px;
+  padding: clamp(26px, 5vw, 42px);
+  color: #fff;
+  background: var(--ink);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.score-ring {
+  --score-angle: 0deg;
+  width: 190px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  background: conic-gradient(var(--gold) var(--score-angle), rgba(255, 255, 255, 0.12) 0);
+  border-radius: 50%;
+  position: relative;
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+.score-value {
+  position: relative;
+  text-align: center;
+}
+
+.score-value strong {
+  display: block;
+  font: 700 3.25rem/0.9 Georgia, serif;
+}
+
+.score-value span {
+  color: #cbd2da;
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.results-copy h1 {
+  margin: 10px 0 14px;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.results-copy p {
+  max-width: 660px;
+  color: #cbd2da;
+  line-height: 1.65;
+}
+
+.status-pill {
+  display: inline-flex;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.status-pill.pass {
+  color: #c2f2df;
+  background: rgba(38, 113, 92, 0.28);
+}
+
+.status-pill.fail {
+  color: #ffd2d6;
+  background: rgba(162, 58, 69, 0.3);
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.result-card {
+  padding: 22px;
+}
+
+.result-card span {
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.result-card strong {
+  display: block;
+  margin-top: 9px;
+  font: 700 2rem/1 Georgia, serif;
+}
+
+.section-heading {
+  margin: 38px 0 18px;
+}
+
+.section-heading h2 {
+  margin: 7px 0 0;
+  font-size: 2rem;
+}
+
+.open-review {
+  margin-bottom: 16px;
+  padding: 24px;
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.open-review h3 {
+  margin: 8px 0 14px;
+  line-height: 1.4;
+}
+
+.answer-box {
+  padding: 15px;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+
+.rubric {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.rubric button {
+  min-height: 42px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-weight: 850;
+}
+
+.rubric button.selected {
+  color: #fff;
+  background: var(--wine);
+  border-color: var(--wine);
+}
+
+.rubric-note {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.review-answer {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.review-answer.correct {
+  color: #175442;
+  background: var(--green-soft);
+}
+
+.review-answer.incorrect {
+  color: #772b34;
+  background: var(--red-soft);
+}
+
+.site-footer {
+  padding: 28px 0 38px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.site-footer p {
+  margin-bottom: 4px;
+}
+
+.fine-print {
+  opacity: 0.78;
+}
+
+dialog {
+  width: min(590px, calc(100% - 28px));
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 30px 90px rgba(21, 36, 58, 0.28);
+}
+
+dialog::backdrop {
+  background: rgba(14, 24, 38, 0.66);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+  padding: 25px 27px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog-header h2 {
+  margin: 7px 0 0;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.5rem;
+}
+
+.dialog-copy {
+  padding: 24px 27px 28px;
+  line-height: 1.65;
+}
+
+.dialog-copy li + li {
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 26px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .exam-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .exam-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .exam-sidebar .eyebrow,
+  .exam-sidebar h2,
+  .exam-meta {
+    grid-column: 1;
+  }
+
+  .timer {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+
+  .question-map {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .results-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .results-copy p {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-header,
+  .site-footer,
+  #app {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .site-header {
+    min-height: 72px;
+  }
+
+  .ghost-button {
+    padding-inline: 13px;
+    font-size: 0.78rem;
+  }
+
+  #app {
+    padding-top: 18px;
+  }
+
+  h1 {
+    font-size: 2.7rem;
+  }
+
+  .dashboard-grid,
+  .result-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .question-map {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .exam-heading,
+  .submit-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .progress-copy {
+    white-space: normal;
+  }
+
+  .submit-bar .primary-button {
+    width: 100%;
+  }
+
+  .rubric {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .results-hero {
+    padding-inline: 20px;
+  }
+
+  .score-ring {
+    width: 160px;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .result-actions,
+  .rubric {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  #app {
+    width: 100%;
+    padding: 0;
+  }
+
+  .results-hero {
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: none;
+  }
+
+  .score-ring::before {
+    background: #fff;
+  }
+
+  .results-copy p {
+    color: var(--ink-soft);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" id="home-link" aria-label="Torna alla pagina iniziale">
+      <span class="brand-mark">IUS</span>
+      <span>
+        <strong>Prova d'esame</strong>
+        <small>Diritto canonico</small>
+      </span>
+    </a>
+    <button class="ghost-button" id="info-button" type="button">Come funziona</button>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <p>Banca completa ricavata da <strong>chiara.pdf</strong>: 240 domande chiuse e 68 domande aperte.</p>
+    <p class="fine-print">Il PDF non contiene una chiave ufficiale: le risposte chiuse sono state ricostruite dai contenuti giuridici e storici.</p>
+  </footer>
+
+  <dialog id="info-dialog">
+    <div class="dialog-header">
+      <div>
+        <span class="eyebrow">Guida rapida</span>
+        <h2>Come funziona</h2>
+      </div>
+      <button class="icon-button" id="close-info" type="button" aria-label="Chiudi">×</button>
+    </div>
+    <div class="dialog-copy">
+      <p>Ogni simulazione contiene <strong>10 quesiti a risposta unica</strong> e <strong>2 domande aperte</strong>.</p>
+      <ul>
+        <li>Le domande chiuse valgono 2 punti ciascuna, per un massimo di 20.</li>
+        <li>Le domande aperte si autovalutano da 0 a 5 punti ciascuna con una griglia guidata.</li>
+        <li>Il voto massimo è 30/30 e la prova è superata da 18/30.</li>
+        <li>La modalità casuale privilegia le domande viste meno spesso, per usare progressivamente tutta la banca.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script>
+window.QUESTION_BANK={"metadata":{"title":"Diritto ecclesiastico","source":"chiara.pdf","closedCount":240,"openCount":68,"courseLabel":"Diritto canonico","sourceLabel":"Banca domande di Diritto ecclesiastico","maxScore":30,"passScore":18,"closedPerExam":10,"openPerExam":2},"closed":[{"id":"L002-2_1","lesson":"002","sourcePage":4,"sourceNumber":"01","code":"2_1","prompt":"Il corso ha tra i vari scopi quello di conoscere e comprendere","options":["il fenomeno religioso con i suoi rapporti con gli Ordinamenti statuali, così come si sono sviluppati storicamente dall'inizio del Cristianesimo sino ai giorni nostri; il complesso delle norme dell'Ordinamento italiano in materia di rapporti con le confessioni religiose, con riferimento al Concordato con la Chiesa Cattolica, alle intese con le altre confessioni ed agli interventi giurisprudenziali in merito.\"","nessuna delle risposte è corretta","il complesso delle norme dell'Ordinamento italiano in materia di rapporti con le confessioni religiose, con riferimento al Concordato con la Chiesa Cattolica, alle intese con le altre confessioni ed agli interventi giurisprudenziali in merito.","il complesso delle norme dell'Ordinamento italiano in materia di rapporti con le confessioni religiose, con riferimento al Concordato con la Chiesa Cattolica, alle intese con le altre confessioni ed agli interventi giurisprudenziali in merito."],"correct":0},{"id":"L002-2_3","lesson":"002","sourcePage":4,"sourceNumber":"02","code":"2_3","prompt":"La posizione dello Stato Città del Vaticano a Roma","options":["tutte le precedenti sono vere","è assolutamente rilevante per i rapporti tra lo Stato e la Chiesa","non è rilevante per i rapporti tra lo Stato e la Chiesa","è rilevante solo in alcuni casi per i rapporti tra lo Stato e la Chiesa"],"correct":1},{"id":"L002-2_4","lesson":"002","sourcePage":4,"sourceNumber":"03","code":"2_4","prompt":"La Chiesa","options":["è un'istituzione dello Stato italiano","rappresenta l'istituzione più importante dello SCV","rappresenta la tradizionale istituzione, in svariate forme, che raggruppa i fedeli di una religione","nessuna delle precedenti risposte è corretta"],"correct":2},{"id":"L002-2_5","lesson":"002","sourcePage":4,"sourceNumber":"04","code":"2_5","prompt":"Il diritto ecclesiastico","options":["è un corpo organico di norme raccolte in unico testo: il Vangelo","tutte le precedenti sono vere","non è un corpo organico di norme, raccolte in un unico testo, ma è un compendio formato da norme di diversa origine e valore contenute pressoché in tutti i settori dell'ordinamento","è un corpo organico di norme raccolte in diversi testi: i 4 Vangeli"],"correct":2},{"id":"L002-2_6","lesson":"002","sourcePage":4,"sourceNumber":"05","code":"2_6","prompt":"Il diritto ecclesiastico e il diritto canonico","options":["non sono sinonimi","il diritto ecclesiastico studia i rapporti Chiesa e Vaticano; il diritto canonico studia i rapporti Stato Chiesa","il diritto ecclesiastico disciplina la struttura della Chiesa, il diritto canonico disciplina i rapporti Stato-Chiesa","sono sinonimi"],"correct":0},{"id":"L002-2_7","lesson":"002","sourcePage":4,"sourceNumber":"06","code":"2_7","prompt":"Norme unilaterali interne","options":["norme emanatre dal Pontefice","nessuna delle precedenti risposte è corretta","disposizioni che entrano a far parte dell'ordinamento statale tramite leggi di esecuzione e leggi di approvazione, attraverso cui lo Stato dà efficacia agli impegni che ha assunto verso le singole confessioni mediante accordi bilaterali con i loro rappresentanti","leggi ed atti aventi forza di legge emanate sovranamente ed uni-lateralmente da uno Stato, con effetto imperativo sui soggetti al suo ordinamento"],"correct":3},{"id":"L002-2_8","lesson":"002","sourcePage":4,"sourceNumber":"07","code":"2_8","prompt":"L'art.19 della Costituzione tratta","options":["la libertà di riunione","la libertà religiosa","la libertà di associazione","nessuna delle risposte è corretta"],"correct":1},{"id":"L002-2_9","lesson":"002","sourcePage":5,"sourceNumber":"08","code":"2_9","prompt":"L'art.7 Costituzione tratta","options":["nessuna delle risposte è corretta","la libertà religiosa e il divieto di discriminazioni","la libertà personale","la libertà di pensiero"],"correct":0},{"id":"L002-2_10","lesson":"002","sourcePage":5,"sourceNumber":"09","code":"2_10","prompt":"La Costituzione tratta in due norme seprate la religione cattolica e le religioni acattoliche. Gli articoli in esame sono rispettivamente","options":["nessuna delle risposte è corretta","l'art.7 e l'art.8","l'art.8 per la religione cattolica e l'art.7 per le religioni acattoliche","l'art.7 e l'art.9"],"correct":1},{"id":"L002-2_2","lesson":"002","sourcePage":5,"sourceNumber":"10","code":"2_2","prompt":"Il diritto ecclesiastico","options":["nessuna delle risposte è corretta","disciplina l'ordinamento giuridico interno e sovrano della Chiesa Cattolica, che regola i rapporti tra i suoi fedeli e in particolare lo status dei consacrati.","disciplina i rapporti giuridici tra i consociati","è un insieme delle norme dei diversi rami di un ordinamento che disciplinano i rapporti tra uno Stato e le confessioni religiose presenti nel suo territorio"],"correct":3},{"id":"L004-4_10","lesson":"004","sourcePage":7,"sourceNumber":"01","code":"4_10","prompt":"Sino ai Patti Lateranensi il sistema dei rapporti tra Statoe Chiesa era qualificabile","options":["come giurisdizionalismo liberale","come indipendentismo liberale","nessuna delle risposte è corretta","come separatismo"],"correct":0},{"id":"L004-3_2","lesson":"004","sourcePage":7,"sourceNumber":"02","code":"3_2","prompt":"Le fonti di produzione sono","options":["la Gazzetta Ufficiale","quelle che comprendono documenti scritti e formali e pubblicazioni ufficiali che portano a conoscenza pubblica il testo delle norme giuridiche e ne rendono obbligatorio il rispetto come dovere giuridico","nessuna delle risposte precedenti è corretta","gli atti contenenti le norme giuridiche emanate dagli organi istituzionalmente competenti, a seguito di procedure formali prestabilite"],"correct":3},{"id":"L004-3_4","lesson":"004","sourcePage":7,"sourceNumber":"03","code":"3_4","prompt":"Il criterio della gerarchia delle fonti","options":["serve a risolvere le antinomie del diritto in base alla competenza delle fonti stesse","mette in ordine decrescente per importanza le fonti che non sono tutte uguali","serve a risolvere le antinomie del diritto tra fonti di pari grado","nessuna delle risposte è corretta"],"correct":1},{"id":"L004-3_1","lesson":"004","sourcePage":7,"sourceNumber":"04","code":"3_1","prompt":"Le fonti di cognizione sono","options":["equivalgono alle leggi","quelle che comprendono documenti scritti e formali e pubblicazioni ufficiali che portano a conoscenza pubblica il testo delle norme giuridiche e ne rendono obbligatorio il rispetto come dovere giuridico","nessuna delle risposte precedenti è corretta","gli atti contenenti le norme giuridiche emanate dagli organi istituzionalmente competenti, a seguito di procedure formali prestabilite"],"correct":1},{"id":"L004-3_3","lesson":"004","sourcePage":7,"sourceNumber":"05","code":"3_3","prompt":"Le fonti interne sono di provenienza","options":["unilaterale e regionale; unilaterale confessionale","unilaterale statale e regionale; unilaterale confessionale; bilaterale statale e confessionale","nessuna delle risposte è corretta","bilaterale statale e confessionale"],"correct":1},{"id":"L004-4_9","lesson":"004","sourcePage":7,"sourceNumber":"06","code":"4_9","prompt":"I Greci","options":["rientravano negli esempi di Unionismi \"classico\"","nessuna delle risposte precedenti è corretta","si distinsero dal normale unionismo, dando luogo a forme di morale diversificate a seconda delle vivaci correnti filosofiche","era un popolo che trovò le sue radici nell'impero romano d'occidente"],"correct":2},{"id":"L004-4_8","lesson":"004","sourcePage":7,"sourceNumber":"07","code":"4_8","prompt":"Esempi di unionismo","options":["erano diffusi nell'impero romano d'oriente","nessuna delle risposte è corretta","erano diffusi in Egitto e in Persia","erano diffusi nell'impero romano d'occidente"],"correct":2},{"id":"L004-4_6","lesson":"004","sourcePage":8,"sourceNumber":"08","code":"4_6","prompt":"Religione e Stato, dagli albori dell'umanità, furono sempre considerati un tutt'uno","options":["il sovrano rivestiva contestualmente i ruoli di capo civile, militare e religioso ed era spesso divinizzato","il sovrano rivestiva solo il ruolo di capo civile e militare","il sovrano non era mai divinizzato","nessuna delle risposte è corretta"],"correct":0},{"id":"L004-3_5","lesson":"004","sourcePage":8,"sourceNumber":"09","code":"3_5","prompt":"Tra le fonti internazionali abbiamo","options":["quelle primarie o secondarie","le direttive e le decisioni","nessuna delle risposte è corretta","quelle bilaterali o plurilaterali"],"correct":3},{"id":"L004-4_7","lesson":"004","sourcePage":8,"sourceNumber":"10","code":"4_7","prompt":"Secondo l'unionismo precristiano","options":["la religione non veniva proprio presa in considerazione","la religione e lo Stato erano considerati un tutt'uno","la religione e lo Stato erano considerati da sempre due entità distinti","nessuna delle risposte è corretta"],"correct":1},{"id":"L006-5_1","lesson":"006","sourcePage":10,"sourceNumber":"01","code":"5_1","prompt":"Imperatore Romano","options":["è contemporaneamente vertice militare e Pontifex Maximus","nessuna delle risposte è corretta","è solo Pontifex Maximus","è contemporaneamente vertice civile, penale e militare e Pontifex Maximus"],"correct":3},{"id":"L006-5_2","lesson":"006","sourcePage":10,"sourceNumber":"02","code":"5_2","prompt":"Lo scisma del 1054","options":["portò alla separazione definitiva tra lo Stato e la Chiesa","nessuna delle risposte è corretta","portò alla separazione tra cattolicesimo romano ed ortodossia orientale, tuttora non ricomposta","portò all'unione tra cattolicesimo romano e ortodossia orientale"],"correct":2},{"id":"L006-5_5","lesson":"006","sourcePage":10,"sourceNumber":"03","code":"5_5","prompt":"Per cesaropapismo","options":["nessuna delle risposte è corretta","si intende mescolanza tra potere politico e potere religioso per subordinare il temporale allo spirituale","si intende mescolanza tra potere politico e potere religioso per subordinare lo spirituale al temporale","si intende assoluta indipendenza tra il potere spirituale e temporale"],"correct":2},{"id":"L006-5_4","lesson":"006","sourcePage":10,"sourceNumber":"04","code":"5_4","prompt":"Per teocrazia si intende","options":["il potere temporale che concentra in sé ogni funzione e subordina il potere temporale a quello spirituale","nessuna delle risposte precedenti è corretta","il potere religioso che concentra in sé ogni funzione e subordina il potere temporale a quello spirituale","il potere che esercita lo Stato italiano"],"correct":2},{"id":"L006-6_10","lesson":"006","sourcePage":10,"sourceNumber":"05","code":"6_10","prompt":"L'origine del potere temporale della Chiesa","options":["risiede nelle difficili vicende collegate alle ripetute invasioni barbariche ed ai disordini conseguenti, in cui alla Chiesa, organizzata localmente e centralmente, veniva riconosciuta una funzione fondamentale anche dagli Imperatori","risiede nelle vicende collegate alla particolare stabilità derivante dalla cacciata dei barbari dal territorio italiano","nessuna delle risposte precedenti è corretta","coincide con la nascita del sacro romano impero"],"correct":0},{"id":"L006-6_9","lesson":"006","sourcePage":10,"sourceNumber":"06","code":"6_9","prompt":"Con il Corpus Iuris Civilis","options":["Giustiniano alterò le norme romane moderne per renderle compatibili con i X comandamenti","Giustiniano alterò le norme romane classiche, per aggiornarle alle esigenze contemporanee e, soprattutto, per renderle compatibili con i comandamenti della morale cristiana e con il diritto consuetudinario dell'Oriente ellenistico","Giustiniano alterò le norme romane moderne per aggiornarle alle esigenze contemporanee e, soprattutto, per renderle compatibili con i comandamenti della morale cristiana e con il diritto consuetudinario dell'Occidente ellenistico","nessuna delle risposte è corretta"],"correct":1},{"id":"L006-6_8","lesson":"006","sourcePage":10,"sourceNumber":"07","code":"6_8","prompt":"Con Teodosio (Editto di Tessalonica)","options":["nessuna delle risposte è corretta","il Cristianesimo diventava una delle religioni professate in uno Stato laico","il Cristianesimo diventava l'unica religione ufficiale in uno Stato confessionale","il Cristianesimo diventava l'unica religione vietata"],"correct":2},{"id":"L006-6_7","lesson":"006","sourcePage":11,"sourceNumber":"08","code":"6_7","prompt":"L'Editto di Milano del 313 d.C.","options":["nessuna delle risposte è corretta","rende il Cristianesimo fu riconosciuto come lecito e praticabile","rende il Cristianesimo come assolutamente illecito e non praticabile dando luogo alle persecuzioni","rende il Cristianesimo come praticabile solo se non si incorra nella violazione dell'ordine pubblico o del buon costume"],"correct":1},{"id":"L006-5_6","lesson":"006","sourcePage":11,"sourceNumber":"09","code":"5_6","prompt":"La lotta per le investiture è","options":["la controversia tra i vari Ministeri dello Stato italiano","l'accordo tra Papato e Impero per scegliere e nominare i vescovi","nessuna delle risposte precedenti è corretta","la controversia tra Papato e Impero sulla competenzaa scegliere ed a investire (nominare) i Vescovi"],"correct":3},{"id":"L006-5_3","lesson":"006","sourcePage":11,"sourceNumber":"10","code":"5_3","prompt":"Stato confessionale","options":["è lo Stato che riconosce un solo culto","nessuna delle risposte è corretta","è lo Stato che non riconosce nessun culto","è lo Stato in cui è riconosciuta la libertà di culti"],"correct":0},{"id":"L008-8_7","lesson":"008","sourcePage":13,"sourceNumber":"01","code":"8_7","prompt":"Le leggi Siccardi prevedevano","options":["sono leggi da cui trasse origine lo Statuto Albertino","nessuna delle risposte precedenti è corretta","una serie di disegni di legge aventi lo scopo di favorire e incrementare il potere ecclesiastico rispetto a quello temporale","una serie di disegni di legge aventi lo scopo di correggere l'arcaico sistema dei rapporti tra Stato e Chiesa, con misure che favorissero una maggiore autonomia e capacità di intervento del potere civile"],"correct":3},{"id":"L008-8_10","lesson":"008","sourcePage":13,"sourceNumber":"02","code":"8_10","prompt":"Il problema religioso per l'Italia appena unificata risultava","options":["una seria questione politica che portava gravi ripercussioni per la formazione dell'indentità nazionalefondata sui principi di uno Stato liberale","una questione che avrebbe portato alla formazione di uno Satto democratico","nessuna delle risposte è corretta","una questione assolutamente irrilevante dal punto di vista politico"],"correct":0},{"id":"L008-8_9","lesson":"008","sourcePage":13,"sourceNumber":"03","code":"8_9","prompt":"Per manomorta si intende","options":["nessuna delle risposte è corretta","l'antichissimo istituto di origine medievale che attribuiva una situazione di privilegio alla massa dei beni di proprietà degli enti civili","l'antichissimo istituto di origine medievale che attribuiva una situazione di privilegio agli uomini sulle donne; in particolare gli uomini avevano un pieno potere sulle donne","l'antichissimo istituto di origine medievale che attribuiva una situazione di privilegio alla massa dei beni di proprietà degli enti ecclesiastici"],"correct":3},{"id":"L008-8_8","lesson":"008","sourcePage":13,"sourceNumber":"04","code":"8_8","prompt":"Tra le varie innovazioni le leggi Siccardi","options":["nessuna delle risposte è corretta","incrementarono il poetere l'autonomia della Chiesa rispetto al potere temporale","abolirono esclusivamente le pene per l'inosservanza delle festività religiose","abolirono il foro e le immunità ecclesiastiche; abolirono il diritto di asilo nelle chiese e nei luoghi sacri; abolirono le pene per l'inosservanza delle festività religiose"],"correct":3},{"id":"L008-8_6","lesson":"008","sourcePage":13,"sourceNumber":"05","code":"8_6","prompt":"Le leggi Siccardi sono state emanate nel","options":["1600","1850","dopo la fine del secondo conflitto mondiale","nessuna delle risposte è corretta"],"correct":1},{"id":"L008-7_5","lesson":"008","sourcePage":13,"sourceNumber":"06","code":"7_5","prompt":"Con il Concordato di Worms","options":["furono restituite le nomine ecclesiastiche all'Imperatore","fu sancita la netta separazione tra potere temporale e potere religioso","nessuna delle risposte è corretta","furono retituite le nomine ecclesiastiche alla Chiesa di Roma con un appropriato simbolismo"],"correct":3},{"id":"L008-7_4","lesson":"008","sourcePage":13,"sourceNumber":"07","code":"7_4","prompt":"Il Concordato di Worms","options":["fu firmato dall'Imperatore Callisto II e il papa","fu firmato dall'Imperatore e dal papa Callisto II","nessuna delle risposte è corretta","fu firmato dall'Imperato e il papa Francesco"],"correct":1},{"id":"L008-7_2","lesson":"008","sourcePage":14,"sourceNumber":"08","code":"7_2","prompt":"Il Concordato di Worms","options":["fu stipulato nel 1300","fu stipulato nel 1122","nessuna delle risposte è corretta","fu stipulato nel 1200"],"correct":1},{"id":"L008-7_1","lesson":"008","sourcePage":14,"sourceNumber":"09","code":"7_1","prompt":"Il Gallicanesimo si sviluppò","options":["in Francia","in Italia","tutte le precedenti sono vere","in Germania"],"correct":0},{"id":"L008-7_3","lesson":"008","sourcePage":14,"sourceNumber":"10","code":"7_3","prompt":"Il Grande scisma del 1054","options":["nessuna delle risposte precedenti è corretta","è noto come scisma tra il Pontefice Giovanni Paolo II e il Presidente del Consiglio Bettino Craxi","è noto come Scisma d'Oriente tra gli occidentali e come Scisma dei Latini tra gli orientali","è noto come Scisma d'Oriente tra gli orientali e come Scisma dei Latini tra gli occidentali"],"correct":2},{"id":"L010-9_1","lesson":"010","sourcePage":16,"sourceNumber":"01","code":"9_1","prompt":"Per debellatio si intende","options":["La creazione di un nuovo Stato che diventa autonomo e indipendente rispetto ad un altro","Situazione comportante la totale cancellazione di uno Stato a causa di una sconfitta al termine di un conflitto militare","nessuna delle risposte è corretta","Situazione comportante la totale cancellazione di uno Stato in base ad accordi internazionali tra Stati più forti"],"correct":1},{"id":"L010-9_2","lesson":"010","sourcePage":16,"sourceNumber":"02","code":"9_2","prompt":"La debellatio dello Stato Pontificio","options":["avviene definitivamente dopo la fine della prima Guerra Mondiale","avviene definitivamente nel 1870","nessuna delle risposte è corretta","avviene definitivamente dopo la fine della seconda Guerra Mondiale"],"correct":1},{"id":"L010-9_3","lesson":"010","sourcePage":16,"sourceNumber":"03","code":"9_3","prompt":"La legge delle guarentigie si costituiva","options":["di una parte","non sono divise in parti","di tre parti","Di due parti"],"correct":3},{"id":"L010-9_4","lesson":"010","sourcePage":16,"sourceNumber":"04","code":"9_4","prompt":"Con la debellatio dello Stato Pontificio","options":["Napoli fu proclamata la capitale del Regno d'Italia","Roma fu proclamata la capitale dello Regno d'Italia","Torino fu praclamata la capitale del Regno d'Italia","nessuna delle risposte è corretta"],"correct":1},{"id":"L010-9_5","lesson":"010","sourcePage":16,"sourceNumber":"05","code":"9_5","prompt":"Con la debellatio dello Stato Pontificio","options":["nessuna delle risposte precedenti è corretta","nacque la cosiddetta questione dello Stato italiano","nacque la cosiddetta questione dello Stato Pontificio","nacque la cosiddetta questione romana"],"correct":3},{"id":"L010-9_6","lesson":"010","sourcePage":16,"sourceNumber":"06","code":"9_6","prompt":"Le leggi delle guarentigie","options":["furono emanate per poi dar vita agli accordi di Villa Madama","nessuna delle risposte è corretta","furono emanate dal Governo con la convizione che in tal modo si risolveva la cossiddetta questione romana","furono emanate dal Parlamento con la convizione che in tal modo si risolveva la cossiddetta questione romana"],"correct":3},{"id":"L010-10_7","lesson":"010","sourcePage":16,"sourceNumber":"07","code":"10_7","prompt":"Con la questione romana","options":["nessuna delle risposte è corretta","fu abolito l'insegnamento della religione a scuola","si risolse definitivamente la problematica dell'insegnamento della religione a scuola","si aprì anche il problema relativo all'insegnamento della religione a scuola"],"correct":3},{"id":"L010-10_8","lesson":"010","sourcePage":17,"sourceNumber":"08","code":"10_8","prompt":"Dal 1905","options":["nessuna delle risposte è corretta","fu reinserito l'insegnamento della religione nei programmi scolastici","nei nuovi programmi scolastici la religione cattolica non ebbe più alcun posto","fu inserito l'insegnamento di qualsiasi religione durante l'orario scolastico"],"correct":2},{"id":"L010-10_10","lesson":"010","sourcePage":17,"sourceNumber":"09","code":"10_10","prompt":"Il non expedit fu considerata","options":["nessuna delle risposte è corretta","una misura assolutamente indolore e definitiva, per risolvere la questione romana","una misura dolorosa, ma provvisoria, una preparazione nell'astensione come sostenuto da don Sturzo e don Murrieda Filippo Meda per organizzare le masse cattoliche e dar loro una coscienza politica onde inserirsi capacemente nella vita politica nazionale al momento opportuno","una misura dolorosa, ma provvisoria, una preparazione nell'astensione come sostenuto da Cavour e Rattazzi per risolvere la questione romana"],"correct":2},{"id":"L010-10_9","lesson":"010","sourcePage":17,"sourceNumber":"10","code":"10_9","prompt":"Come protesta Pio IX e Leone XIII","options":["ingiunsero agli italiani cattolici di recarsi a votare e annullare la scheda","nessuna delle risposte è corretta","ingiunsero agli italiani atei di non andare a votare","ingiunsero agli italiani cattolici di non recarsi alle urne contro il nuovo Stato"],"correct":3},{"id":"L012-11_3","lesson":"012","sourcePage":19,"sourceNumber":"01","code":"11_3","prompt":"I Patti Lateranensi erano costituiti dal","options":["Trattato; Concordato; Convenzione finanziaria","nessuna delle risposte è corretta","Concordato; Convenzione finanziaria","Trattato; Concordato"],"correct":0},{"id":"L012-11_2","lesson":"012","sourcePage":19,"sourceNumber":"02","code":"11_2","prompt":"I Patti Lateranensi sono stati sottoscritti","options":["nessuna delle risposte è corretta","nel 1930","nel 1929","nel 1948"],"correct":2},{"id":"L012-11_1","lesson":"012","sourcePage":19,"sourceNumber":"03","code":"11_1","prompt":"Chi sottoscrisse i Patti Lateranensi","options":["nessuna delle risposte precedenti è corretta","Benito Mussolini e il Cardinal Pietro Gasparri","Bettino Craxi e Giovanni paolo II","la libertà religiosa è vista come un interesse legittimo"],"correct":1},{"id":"L012-11_6","lesson":"012","sourcePage":19,"sourceNumber":"04","code":"11_6","prompt":"La Convenzione finanziaria","options":["stabiliva il valore del risarcimento a favore dello Stato italiano per la debellatio","stabiliva il valore del risarcimento a favore dello Sato Pontificio per la debellatio","disciplinava i rapporti tra lo Stato e la Chiesa nelle materie miste; inoltre definiva la religione cattolica come religione dello Stato","nessuna delle risposte è corretta"],"correct":1},{"id":"L012-11_10","lesson":"012","sourcePage":19,"sourceNumber":"05","code":"11_10","prompt":"Con il Concordato","options":["nessuna delle risposte è corretta","in materia di istruzione veniva riconosciuta la parità agli istituti religiosi scolastici","venivano aboliti gli istituti religiosi scolastici","veniva abolito l'insegnamento della religione a scuola"],"correct":1},{"id":"L012-11_9","lesson":"012","sourcePage":19,"sourceNumber":"06","code":"11_9","prompt":"Con il Concordato","options":["si riconoscevano le festività religiose ad effetti civili","venivano abolite le festività religiose","nessuna delle risposte è corretta","veniva riconosciuta ad effetti civili solo la festività del Natale"],"correct":0},{"id":"L012-11_8","lesson":"012","sourcePage":19,"sourceNumber":"07","code":"11_8","prompt":"Con il Concordato si","options":["assicurava alla Chiesa Cattolica l'esercizio assolutamente controllato del potere spirituale, l'esercizio controllato del culto, nonché della sua giurisdizione in materia ecclesiastica","garantiva la laicità dello Stato italiano","assicurava alla Chiesa Cattolica il libero esercizio del potere spirituale, il libero e pubblico esercizio del culto, nonché della sua giurisdizione in materia ecclesiastica","nessuna delle risposte è corretta"],"correct":2},{"id":"L012-11_4","lesson":"012","sourcePage":20,"sourceNumber":"08","code":"11_4","prompt":"Con il Trattato","options":["nessuna delle risposte è corretta","si poneva fine alla questione romana, dotando la Santa Sede di un territorio, di cui si riconosceva la sovranità internazionale","si dava inizio alla questione romana","si poneva fine alla questione romana, dotando la Santa Sede di un territorio, di cui non si riconosceva la sovranità internazionale"],"correct":1},{"id":"L012-11_7","lesson":"012","sourcePage":20,"sourceNumber":"09","code":"11_7","prompt":"I Patti Lateranensi","options":["era una fonte unilaterale, imposta dallo Sato Città del Vaticano","era una fonte bilaterale","era una fonte unilaterale, imposta dallo Stato italiano","tutte le precedenti sono vere"],"correct":1},{"id":"L012-11_5","lesson":"012","sourcePage":20,"sourceNumber":"10","code":"11_5","prompt":"Il Concordato","options":["disciplinava i rapporti tra lo Stato e la Chiesa nelle materie miste; inoltre definivalo Stato italiano Stato laico","nessuna delle risposte precedenti è corretta","rientra nelle cosiddette leggi Siccardi","disciplinava i rapporti tra lo Stato e la Chiesa nelle materie miste; inoltre definiva la religione cattolica come religione dello Stato"],"correct":3},{"id":"L014-13_4","lesson":"014","sourcePage":21,"sourceNumber":"01","code":"13_4","prompt":"Con il Trattato","options":["nessuna delle risposte è corretta","appartenevano al Vaticano oltre alla Basilica di San Pietro anche le basiliche di Roma","si garantiva allo Stato Città del Vaticano neutralità ed inviolabilità","apparteneva la Vaticano soltanto la Basilica di San Pietro e le zone limitate dalle mura"],"correct":2},{"id":"L014-13_1","lesson":"014","sourcePage":21,"sourceNumber":"02","code":"13_1","prompt":"Con il Trattato si andava a definire il territorio appartenente allo Stato Città del Vaticano:","options":["apparteneva la Vaticano soltanto la Basilica di San Pietro e le zone limitate dalle mura","appartenevano al Vaticano oltre alla Basilica di San Pietro anche il complesso in Castelgandolfo, alcune basiliche e palazzi in Roma (tra cui l'Ospedale Pediatrico del Bambino Gesù sul Gianicolo, il più importante nosocomio pediatrico di tutt'Italia con servizio sanitario erogato gratuitamente in forza di apposita convenzione S. Sede- Stato italiano)","appartenevano al Vaticano oltre alla Basilica di San Pietro anche le basiliche di Roma","nessuna delle risposte è corretta"],"correct":1},{"id":"L014-14_7","lesson":"014","sourcePage":21,"sourceNumber":"03","code":"14_7","prompt":"L'art.7 della Costituzione al secondo comma stabilisce","options":["che i rapporti tra lo Stato e la Chiesa sono disciplinati dai Patti Lateransi; i Patti sono norme di rango costituzionale","che i rapporti tra lo Stato e la Chiesa sono disciplinati esclusivamente dalla Costituzione italiana","che i rapporti tra lo Stato e la Chiesa sono disciplinati da leggi ordinarie dello Stato","nessuna delle risposte è corretta"],"correct":0},{"id":"L014-13_2","lesson":"014","sourcePage":21,"sourceNumber":"04","code":"13_2","prompt":"Con il Trattato","options":["si disciplinavano i rapporti tra i Consiglio dei ministri e lo Stato Pontificio","si garantiva l'inviolabilità del Sommo Pontefice, come capo dello Stato","nessuna delle risposte precedenti è corretta","il Sommo Pontefice non veniva riconosciuto come Capo di Stao"],"correct":1},{"id":"L014-13_3","lesson":"014","sourcePage":21,"sourceNumber":"05","code":"13_3","prompt":"Il Trattato","options":["poneva il divieto di ingerenza dello Stato italiano sugli enti centrali della Chiesa","poneva il potere di ingerenza dello Stato italiano sugli enti centrali della Chiesa","poneva il potere di ingerenza dello Stato italiano sul Sommo Pontefice","nessuna delle risposte è corretta"],"correct":0},{"id":"L014-14_8","lesson":"014","sourcePage":21,"sourceNumber":"06","code":"14_8","prompt":"Le modifiche dei Patti Lateranensi","options":["possono avvenire anche unilateralmente (su iniziativa dello Stato italiano) solo applicando l'art.138 della Costituzione","nessuna delle risposte è corretta","possono avvenire sia unilateralmente che in base ad accordi tra le due parti","possono avvenire solo in base ad accordi tra i due Stati"],"correct":2},{"id":"L014-14_9","lesson":"014","sourcePage":21,"sourceNumber":"07","code":"14_9","prompt":"I rapporti tra lo Stato e la Chiesa","options":["sono disciplinati soltanto tarmite sentenze della Corte Costituzionale","nessuna delle risposte è corretta","sono disciplinati dai Patti Lateranensi","sono disciplinati da intese"],"correct":2},{"id":"L014-14_6","lesson":"014","sourcePage":22,"sourceNumber":"08","code":"14_6","prompt":"L'art.7 della Costituzione al primo comma stabilisce","options":["La dipendenza dello Stato Pontificio allo Stato italiano","L'indipendenza e la sovranità dello Stato italiano e dello Stato Pontificio ciascuno nel proprio ordine","nessuna delle risposte precedenti è corretta","che la libertà personale è inviolabile"],"correct":1},{"id":"L014-14_10","lesson":"014","sourcePage":22,"sourceNumber":"09","code":"14_10","prompt":"I Patti Lateranensi","options":["nessuna delle risposte è corretta","possono essere equiparati alla Costituzione italiana","possono essere considerate come fnti superiori alla Costituzione","sono fonti di secondo grado"],"correct":3},{"id":"L014-13_5","lesson":"014","sourcePage":22,"sourceNumber":"10","code":"13_5","prompt":"Con la Convenzione","options":["l'Italia si obbliga a versare un risarcimento a favore del Vaticano per un valore pari a 1.000.000 £.","nessuna delle risposte è corretta","l'Italia si obbliga a versare, allo scambio delle ratifiche del Trattato, alla Santa Sede la somma di lire italiane 750.000.000 (settecento cinquanta milioni)","il Vaticano doveva versare un congruo risarcimento per porre fine alla questione romana"],"correct":2},{"id":"L016-15_2","lesson":"016","sourcePage":24,"sourceNumber":"01","code":"15_2","prompt":"L'art.1 degli Accordi di Villa Madama sanciva che","options":["si conferma in vigore il principio, originariamente richiamato dai Patti Lateranensi, della religione ebraica come sola religione dello Stato italiano","si conferma in vigore il principio, originariamente richiamato dai Patti Lateranensi, della religione cattolica come sola religione dello Stato italiano","nessuna delle risposte precedenti è corretta","si considera non più in vigore il principio, originariamente richiamato dai Patti Lateranensi, della religione cattolica come sola religione dello Stato italiano"],"correct":3},{"id":"L016-15_1","lesson":"016","sourcePage":24,"sourceNumber":"02","code":"15_1","prompt":"I rapporti tra lo Stato e la Chiesa sono stati aggiornati","options":["nessuna delle risposte è corretta","con gli accordi di Palazzo Chigi del 1984","con gli accordi di villa Madama del 1984","con la revisione costituzionale del 1985"],"correct":2},{"id":"L016-15_5","lesson":"016","sourcePage":24,"sourceNumber":"03","code":"15_5","prompt":"Gli Accordi di Villa Madama","options":["stabiliscono che l'unico soggetto che può contrattare con lo Stato italiano è rappresentato dal Sommo Pontefice","nessuna delle risposte è corretta","rappresentano una novità anche per i soggetti che, da parte della Chiesa cattolica, sono abilitati a contrattare con lo Stato italiano; nelle modifiche del 1984 sono contemplate ipotesi di accordi ed intese tra lo Stato e la Conferenza Episcopale Italiana (C.E.I.)","stabiliscono che l'unico organo che può contrattare con lo Stato italiano è rappresentato dal collegio dei Cardinali"],"correct":2},{"id":"L016-15_3","lesson":"016","sourcePage":24,"sourceNumber":"04","code":"15_3","prompt":"Si arriva alla stipula degli Accordi di Villa Madama perché","options":["vi era semplicemente un'esigenza di cambiamento","in base a un impegno che prese il papa Giovanni Paolo II","dal 1929 la situazione storico politica dell'Italia era profondamente mutata","nessuna delle risposte è corretta"],"correct":2},{"id":"L016-15_4","lesson":"016","sourcePage":24,"sourceNumber":"05","code":"15_4","prompt":"In che anno la Chiesa e lo Stato italiano firmarono gli Accordi di Villa Madama","options":["1974","nessuna delle risposte è corretta","1986","1984"],"correct":3},{"id":"L016-16_6","lesson":"016","sourcePage":24,"sourceNumber":"06","code":"16_6","prompt":"La Costituzione italiana è entrata in vigore nel","options":["1947","1945","1948","nessuna delle risposte è corretta"],"correct":2},{"id":"L016-16_7","lesson":"016","sourcePage":24,"sourceNumber":"07","code":"16_7","prompt":"L'art.3 della Costituzione","options":["sancisce il principio secondo il quale la libertà personale è inviolabile","nessuna delle risposte è corretta","sancisce il principio di uguaglianza formale e sostanziale","sancisce il principio di uguaglianza formale"],"correct":2},{"id":"L016-16_9","lesson":"016","sourcePage":25,"sourceNumber":"08","code":"16_9","prompt":"L'art.8 della Costituzione al secondo comma stabilisce","options":["nessuna delle risposte è corretta","le confessioni religiose diverse da quelle cattoliche non possono organizzarsi in nessun modo","le confessioni religiose diverse da quella cattolica hanno diritto di organizzarsi secondo i propri statuti, purché non contrastino con l'ordinamento giuridico italiano","le confessioni religiose diverse da quella cattolica hanno diritto di organizzarsi secondo i propri statuti, purché non contrastino con l'ordinamento giuridico italiano e con il buon costume"],"correct":2},{"id":"L016-16_10","lesson":"016","sourcePage":25,"sourceNumber":"09","code":"16_10","prompt":"Per libertà religiosa individuale","options":["nessuna delle risposte è corretta","si intende la libertà valida esclusivamente per i cittadini italiani","si intende la libertà di esercitare la religione in qualsiasi forma","si intende la libertà valida per chiunque si trovi nel territorio nazionale, e non solo per i cittadini italiani"],"correct":3},{"id":"L016-16_8","lesson":"016","sourcePage":25,"sourceNumber":"10","code":"16_8","prompt":"L'art.8 della Costituzione al primo comma stabilisce","options":["la laicità dello Stato italiano","nessuna delle risposte precedenti è corretta","la libertà personale è inviolabile","la religione dello Stato italiano è la religione cattolica"],"correct":1},{"id":"L018-17_2","lesson":"018","sourcePage":27,"sourceNumber":"01","code":"17_2","prompt":"Il disegno di legge del 2002 in materia di libertà di coscienza entrò in vigore","options":["a febbraio dello stesso anno","a marzo dello stesso anno","nessuna delle risposte è corretta","mai"],"correct":3},{"id":"L018-17_3","lesson":"018","sourcePage":27,"sourceNumber":"02","code":"17_3","prompt":"In cosa consiste l'obiezione di coscienza","options":["consiste nel rifiuto applicare un obbligo posto in essere in modo generale da una legge, poiché si ritiene che il comportamento commissivo od omissivo del precetto legale si a incompatibile con le proprie convinzioni religiose, etiche ed anche ideologiche","coincide con l'obbligo della leva militare","nessuna delle risposte è corretta","consiste nell'applicare un obbligo posto in essere in modo generale da una legge, poiché si ritiene che il comportamento commissivo od omissivo del precetto legale sia compatibile con le proprie convinzioni religiose, etiche ed anche ideologiche"],"correct":0},{"id":"L018-18_7","lesson":"018","sourcePage":27,"sourceNumber":"03","code":"18_7","prompt":"La libertà di culto","options":["è rispettata in modo pieno ed assoluto in tutti gli ordinamenti","subisce limiti e violazioni in quegli ordinamenti nei quali la libertà religiosa non viene pienamente rispettata","è rispettata e garantita solo nei paesi dell'Unione Europea","nessuna delle risposte è corretta"],"correct":1},{"id":"L018-17_1","lesson":"018","sourcePage":27,"sourceNumber":"04","code":"17_1","prompt":"Il concetto di libertà di coscienza","options":["nessuna delle risposte è corretta","non è definito espressamente dalla nostra Costituzione","è definito in modo implicito dalla nostra Costituzione","è definito espressamente dalla nostra Costituzione"],"correct":1},{"id":"L018-17_4","lesson":"018","sourcePage":27,"sourceNumber":"05","code":"17_4","prompt":"Un esempio di obiettore di coscienza","options":["è quello del sacerdote","nessuna delle risposte è corretta","è quello militare","è quello dell'avvocato"],"correct":2},{"id":"L018-17_5","lesson":"018","sourcePage":27,"sourceNumber":"06","code":"17_5","prompt":"L'obiezione al servizio militare","options":["non fu mai preso in considerazione","fu regolamentato dalla Corte Costituzionale","nessuna delle risposte è corretta","fu regolamentato espressamente dal legislatore"],"correct":3},{"id":"L018-18_6","lesson":"018","sourcePage":27,"sourceNumber":"07","code":"18_6","prompt":"Per libertà di culto si intende","options":["Libertà di celebrare i riti della propria confessione solo in privato","Libertà di celebrare i riti della propria confessione sai in pubblico che in privato","nessuna delle precedenti risposte è corretta","libertà di manifestare il proprio pensiero senza nessun limite"],"correct":1},{"id":"L018-18_10","lesson":"018","sourcePage":28,"sourceNumber":"08","code":"18_10","prompt":"La libertà di culto in base all'art.19 si scontra","options":["esclusivamente con il limite dell'ordine pubblico","nessuna delle risposte è corretta","esclusivamente con il limete del buon costume","con i limiti indicati in entrambe le risposte"],"correct":2},{"id":"L018-18_9","lesson":"018","sourcePage":28,"sourceNumber":"09","code":"18_9","prompt":"Sul Monte Athos","options":["vi è il divieto assoluto di transitare sia per le donne che per gli uomini","vi è il divieto assoluto di transitare esclusivamente per i bambini","vi è il divieto assoluto di transitare esclusivamente per le donne","nessuna delle risposte è corretta"],"correct":2},{"id":"L018-18_8","lesson":"018","sourcePage":28,"sourceNumber":"10","code":"18_8","prompt":"L'Arabia Saudita","options":["è un paese che considera sacro il proprio territorio in quanto patria del profeta","è un paese in cui si può professare esclusivamente la religione cattolica","nessuna delle risposte è corretta","è un paese che garantisce in maniera totale la libertà di culto"],"correct":0},{"id":"L020-20_9","lesson":"020","sourcePage":30,"sourceNumber":"01","code":"20_9","prompt":"Contro la sentenza del 3 novembre del 2009","options":["ci furono obiezioni da parte soltanto della Francia","non ci furono obiezioni","ci furono numerose obiezioni","nessuna delle risposte è corretta"],"correct":2},{"id":"L020-20_10","lesson":"020","sourcePage":30,"sourceNumber":"02","code":"20_10","prompt":"La definizione di laicità","options":["nessuna delle precedenti risposte è corretta","non è univoca","è biunivoca","è univoca"],"correct":1},{"id":"L020-19_1","lesson":"020","sourcePage":30,"sourceNumber":"03","code":"19_1","prompt":"La libertà di propaganda è assicurata","options":["a tutti","nessuna delle risposte è corretta","solo ai cittadini italiani","ai cittadini italiani e quelli appartenenti all'U.E."],"correct":0},{"id":"L020-19_3","lesson":"020","sourcePage":30,"sourceNumber":"04","code":"19_3","prompt":"La limitazione alla propaganda degli appartenenti alle confessioni di minoranza derivante dall'art.402 c.p.","options":["deve ritenersi superata con la pronuncia della Corte Costituzionale sent. 508/2000","deve ritenersi superata con la pronuncia della Corte di cassazione sent. 508/2000","non è stata superata neanche dopo la pronuncia della Corte Costituzionale sent. 508/2000","nessuna delle risposte è corretta"],"correct":0},{"id":"L020-19_4","lesson":"020","sourcePage":30,"sourceNumber":"05","code":"19_4","prompt":"Per definire la libertà di propaganda la nostra Costituzione usa il termine di","options":["confraternita","riunione","proselitismo","nessuna delle risposte è corretta"],"correct":2},{"id":"L020-19_5","lesson":"020","sourcePage":30,"sourceNumber":"06","code":"19_5","prompt":"Il c.d. insegnamento cattolico diffuso","options":["ad oggi è stato cancellato con il D.P.R.104/19","ad oggi è stato cancellato con il D.P.R.104/95","oggi è attualmente vigente","nessuna delle risposte precedenti è corretta"],"correct":3},{"id":"L020-20_6","lesson":"020","sourcePage":30,"sourceNumber":"07","code":"20_6","prompt":"Le relazioni tar lo Stato e le Chiese","options":["nessuna delle risposte è corretta","sono di competenza concorrente tra gli Stati e l'U.E.","sono di esclusiva competenza dei singoli Stati membri e nondell'U.E.","sono di esclusiva competenza dell'U.E."],"correct":2},{"id":"L020-20_7","lesson":"020","sourcePage":31,"sourceNumber":"08","code":"20_7","prompt":"Lo Stato svedese","options":["ha più religioni","ha una religione di Stato","non ha una religione di Stato","nessuna delle risposte è corretta"],"correct":2},{"id":"L020-20_8","lesson":"020","sourcePage":31,"sourceNumber":"09","code":"20_8","prompt":"Con la sentenza del 3 novembre 2009 (Lautsi vs Italia)","options":["la Corte ha ritenuto che l'esposizione dell'Albero di Natale e del presepe nell'aula di una scuola pubblica italiana violasse la libertà religiosa, e con essa la libertà dei genitori di educare i propri figli, garantita dalla CEDU","la Corte ha ritenuto che l'esposizione del Crocifisso nell'aula di una scuola pubblica italiana violasse la libertà religiosa, e con essa la libertà dei genitori di educare i propri figli, garantita dalla CEDU","nessuna delle risposte è corretta","la Corte ha ritenuto che l'esposizione del Crocifisso nell'aula di una scuola pubblica italiana non violasse la libertà religiosa, e con essa la libertà dei genitori di educare i propri figli, garantita dalla CEDU"],"correct":1},{"id":"L020-19_2","lesson":"020","sourcePage":31,"sourceNumber":"10","code":"19_2","prompt":"Prima dell'entrata in vigore della Costituzione la propaganda delle minoranze religiose","options":["non subivano restrizioni","subivano più restrizioni","subivano meno restrizioni","nessuna delle risposte è corretta"],"correct":1},{"id":"L022-22_10","lesson":"022","sourcePage":33,"sourceNumber":"01","code":"22_10","prompt":"La Santa Sede","options":["fa parte dell'U.E e dell'ONU","non fa parte dell'U.E.","fa parte dell'U.E.","tutte le precedenti sono vere"],"correct":1},{"id":"L022-21_4","lesson":"022","sourcePage":33,"sourceNumber":"02","code":"21_4","prompt":"Con il Trattato del Laterano del 1929","options":["fu riconosciuta alla Santa Sede la piena proprietà e l'assoluta potestà e giurisdizione sovrana sul Vaticano","fu riconosciuta alla Santa Sede l'assoluta potestà e giurisdizione sovrana sul Vaticano","fu riconosciuta alla Santa Sede la piena proprietà sul Vaticano","tutte le precedenti sono vere"],"correct":3},{"id":"L022-21_3","lesson":"022","sourcePage":33,"sourceNumber":"03","code":"21_3","prompt":"La Santa Sede","options":["è un ente dotato di personalità d'agire","è un ente dotato di personalità giuridica","è un ente che non è dotato di personalità giuridica","nessuna delle risposte è corretta"],"correct":1},{"id":"L022-22_9","lesson":"022","sourcePage":33,"sourceNumber":"04","code":"22_9","prompt":"La Santa Sede","options":["tutte le precedenti sono vere","può intrattenere rapporti solo con gli Stati dell'U.E.","non può intrattenere rapporti con altri Stati","può intrattenere rapporti con altri Stati"],"correct":3},{"id":"L022-22_8","lesson":"022","sourcePage":33,"sourceNumber":"05","code":"22_8","prompt":"I figli di un cittadino vaticano","options":["perdono la cittadinanza al compimento del 20° anno di età","perdono la cittadinanza al compimento del 18° anno di età","perdono la cittadinanza al compimento del 16° anno di età","nessuna delle risposte è corretta"],"correct":1},{"id":"L022-22_7","lesson":"022","sourcePage":33,"sourceNumber":"06","code":"22_7","prompt":"La cittadinanza vaticana si perde","options":["nessuna delle risposte è corretta","dai Cardinali, quando non risiedono più nella Città del Vaticano in Roma","dai diplomatici della Santa Sede, quando lascino il servizio diplomatico;dal coniuge e dai figli di un cittadino Vaticano a seguito della perdita della cittadinanza da parte di un cittadino stesso","dai Cardinali, quando non risiedono più nella Città del Vaticano in Roma; dai diplomatici della Santa Sede, quando lascino il servizio diplomatico; dalle persone indicate quando cessino dalla carica o dal servizio in ragione dei quali avevano acquistato la cittadinanza vaticana; da qualsiasi cittadino con l'abbandono della residenza nella Città del Vaticano e comunque con la cessazione delle autorizzazioni a risiedere nella medesima; dal coniuge e dai figli di un cittadino Vaticano a seguito della perdita della cittadinanza da parte di un cittadino stesso"],"correct":3},{"id":"L022-22_6","lesson":"022","sourcePage":33,"sourceNumber":"07","code":"22_6","prompt":"Sono cittadini vaticani","options":["tutte le precedenti sono vere","i diplomatici della Santa Sede","i Cardinali residenti nella Città del vaticano o in Roma; i diplomatici della Santa Sede; coloro che risiedono nella Città del Vaticano in quanto vi sono tenuti in ragione della carica o del servizio","i Cardinali residenti nella Città del vaticano o in Roma; i diplomatici della Santa Sede"],"correct":2},{"id":"L022-21_5","lesson":"022","sourcePage":34,"sourceNumber":"08","code":"21_5","prompt":"Il Trattato del 1929","options":["stabilì il perimetro esterno della Città del vaticano","stabilì il perimetro dello Stato italiano","stabilì in modo grossolano il perimetro esterno della Città del vaticano","nessuna delle precedenti risposte è corretta"],"correct":0},{"id":"L022-21_2","lesson":"022","sourcePage":34,"sourceNumber":"09","code":"21_2","prompt":"L'espressione Santa Sede","options":["in senso lato, indica tutti gli uffici e gli istituti della Curia romana che collaborano con il Papa","tutte le precedenti sono vere","in senso stretto, indica l'ufficio del Sommo Pontefice; in senso lato, indica tutti gli uffici e gli istituti della Curia romana che collaborano con il Papa","in senso stretto, indica l'ufficio del Sommo Pontefice"],"correct":2},{"id":"L022-21_1","lesson":"022","sourcePage":34,"sourceNumber":"10","code":"21_1","prompt":"L'espressione Santa Sede","options":["ha un unico significato","ha diversi significati","tutte le precedenti sono vere","ha due significati"],"correct":3},{"id":"L024-23_7","lesson":"024","sourcePage":36,"sourceNumber":"01","code":"23_7","prompt":"Cosa sono le fondazioni di culto","options":["massa patrimoniale stabilmente destinata a fine di culto che, con l'attribuzione della personalità giuridica, diventano autonomi centri di imputazione di diritti e di obblighi","adunanze dei canonici di una cattedrale o di una collegiata, fanno parte della costituzione gerarchica della Chiesa e sono stati riconosciuti come persone giuridiche nel diritto dello Stato","nessuna delle risposte è corretta","sono semplicemente chiese"],"correct":0},{"id":"L024-23_10","lesson":"024","sourcePage":36,"sourceNumber":"02","code":"23_10","prompt":"Il termine fabbriceria può avere più significati","options":["due","più di due","tutte le precedenti sono vere","tre"],"correct":3},{"id":"L024-23_9","lesson":"024","sourcePage":36,"sourceNumber":"03","code":"23_9","prompt":"Le confraternite sono","options":["enti ecclesiastici diretti a promuovere una migliore distribuzione dei sacerdoti o a svolgere specifiche opere pastorali o missionarie a favore delle varie regioni e dei diversi ceti sociali","nessuna delle risposte è corretta","enti che appartengono al genere delle associazioni laicali","non sono altro che chiese"],"correct":2},{"id":"L024-23_8","lesson":"024","sourcePage":36,"sourceNumber":"04","code":"23_8","prompt":"Cosa sono i santuari","options":["adunanze dei canonici di una cattedrale o di una collegiata, fanno parte della costituzione gerarchica della Chiesa e sono stati riconosciuti come persone giuridiche nel diritto dello Stato","non sono altro che chiese","massa patrimoniale stabilmente destinata a fine di culto che, con l'attribuzione della personalità giuridica, diventano autonomi centri di imputazione di diritti e di obblighi","nessuna delle risposte è corretta"],"correct":1},{"id":"L024-23_2","lesson":"024","sourcePage":36,"sourceNumber":"05","code":"23_2","prompt":"la personalità giuridica degli enti è riconosciuta","options":["per legge","per legge; dal giudice","per legge; l'ente, costituito secondo uno schema previsto dalla legge, ottiene la personalità quando il suo atto costitutivo viene riconosciuto conforme alla legge dall'autorità giudiziaria e viene trascritto in un apposito registro;di volta in volta, con apposito provvedimento governativo di riconoscimento della personalità giuridica, emesso nella forma di decreto ministeriale","tutte le precedenti sono vere"],"correct":3},{"id":"L024-23_6","lesson":"024","sourcePage":36,"sourceNumber":"06","code":"23_6","prompt":"Cosa sono i capitoli","options":["nessuna delle risposte è corretta","una massa patrimoniale stabilmente destinata a fine di culto che, con l'attribuzione della personalità giuridica, diventano autonomi centri di imputazione di diritti e di obblighi","sono semplicemente chiese","le adunanze dei canonici di una cattedrale o di una collegiata, fanno parte della costituzione gerarchica della Chiesa e sono stati riconosciuti come persone giuridiche nel diritto dello Stato"],"correct":3},{"id":"L024-23_5","lesson":"024","sourcePage":36,"sourceNumber":"07","code":"23_5","prompt":"Sono considerate attività religiose o di culto","options":["tutte le attività svolte del Consiglio dei ministri","quelle di assistenza, beneficenza, istruzione, educazione e cultura e, in ogni caso, le attività lucrative e commerciali","quelle dirette all'esercizio del culto e alla cura delle anime; alla formazione del clero e dei religiosi; a scopi missionari; alla catechesi e all'educazione cristiana","nessuna delle risposte precedenti è corretta"],"correct":2},{"id":"L024-23_4","lesson":"024","sourcePage":37,"sourceNumber":"08","code":"23_4","prompt":"Gli enti della Chiesa Cattolica aquisiscono la personalità giuridica se ricorrono i seguenti requisiti","options":["nessuna delle risposte è corretta","l'ente deve essere costituito o approvato dall'autorità ecclesiastica;l'autorità ecclesiastica deve dare il proprio assenso a che l'ente faccia istanza per ottenere la personalità giuridica civile","l'autorità ecclesiastica deve dare il proprio assenso a che l'ente faccia istanza per ottenere la personalità giuridica civile;l'ente deve avere un fine di religione o di culto; l'ente deve aver sede in Italia","l'ente deve essere costituito o approvato dall'autorità ecclesiastica;l'autorità ecclesiastica deve dare il proprio assenso a che l'ente faccia istanza per ottenere la personalità giuridica civile; l'ente deve aver sede in Italia; l'ente deve avere un fine di religione o di culto."],"correct":3},{"id":"L024-23_3","lesson":"024","sourcePage":37,"sourceNumber":"09","code":"23_3","prompt":"La Tavola Valdese è dotata di personalità giuridica","options":["si","qualche volta","no","nessuna delle risposte è corretta"],"correct":0},{"id":"L024-23_1","lesson":"024","sourcePage":37,"sourceNumber":"10","code":"23_1","prompt":"Gli enti delle confessioni religiose","options":["in generale hanno capacità giuridica","tutte le precedenti sono vere","hanno sempre capacità giuridica","in generale non hanno capacità giuridica"],"correct":0},{"id":"L026-26_6","lesson":"026","sourcePage":38,"sourceNumber":"01","code":"26_6","prompt":"Dal 1990 lo Stato corrisponde alla CEI una quota pari","options":["al 7 per mille","nessuna delle risposte è corretta","al 5 per mille","all'otto per mille"],"correct":3},{"id":"L026-25_1","lesson":"026","sourcePage":38,"sourceNumber":"02","code":"25_1","prompt":"Gli enti ecclesiastici civilmente riconosciuti possono essere soggetti a modificazioni","options":["mai","nessuna delle risposte è corretta","si","si ma solo in alcuni casi stabiliti dalla Costituzione"],"correct":2},{"id":"L026-25_2","lesson":"026","sourcePage":38,"sourceNumber":"03","code":"25_2","prompt":"Ogni mutamento sostanziale che riguardi il fine, la destinazione dei beni e il modo di esistenza di un ente ecclesiastico","options":["deve essere riconosciuto con decreto del Ministro dell'interno (sentito il parere del Consiglio di Stato, quando occorre) per essere efficace nel diritto statale","può avvenire in qualsiasi forma","nessuna delle risposte è corretta","non può mai avvenire"],"correct":0},{"id":"L026-25_3","lesson":"026","sourcePage":38,"sourceNumber":"04","code":"25_3","prompt":"Gli enti ecclesiastici possono essere soggetti ad estinzione?","options":["si","nessuna delle risposte è corretta","mai","si, ma solo in alcuni casi"],"correct":0},{"id":"L026-25_4","lesson":"026","sourcePage":38,"sourceNumber":"05","code":"25_4","prompt":"Gli enti ecclesiastici cessano di esistere","options":["quando sono soppressi dall'autorità ecclesiastica o quando viene revocato il loro riconoscimento civile","quando sono soppressi dal Sommo Pontefice","quando sono soppressi dal prefetto","nessuna delle risposte è corretta"],"correct":0},{"id":"L026-25_5","lesson":"026","sourcePage":38,"sourceNumber":"06","code":"25_5","prompt":"Gli enti ecclesiastici","options":["nessuna delle precedenti risposte è corretta","fanno parte di enti commerciali senza fine di lucro","tutte le precedenti sono vere","occupano una categoria a sè"],"correct":3},{"id":"L026-26_9","lesson":"026","sourcePage":38,"sourceNumber":"07","code":"26_9","prompt":"Negli edifici di culto","options":["nessuna delle precedenti risposte è corretta","si svolgono gli esercizi di culto delle varie confessioni religiose","si svolge l'esercizio di culto della sola religione cattolica","si svolge l'attività ebraica"],"correct":1},{"id":"L026-26_7","lesson":"026","sourcePage":39,"sourceNumber":"08","code":"26_7","prompt":"Per il finanziamento delle confessioni di minoranza","options":["non è previsto","nessuna delle risposte è corretta","è previsto l'intervento da parte dello Stato da talune leggi emanate in base ad intese con alcune confessioni religiose","è previsto l'intervento della Chiesa"],"correct":2},{"id":"L026-26_10","lesson":"026","sourcePage":39,"sourceNumber":"09","code":"26_10","prompt":"Nell'Accordo del 18 Febbraio 1984 sono previste delle disposizioni che riguardano","options":["gli edifici di culto di tutte le religioni","gli edifici di culto dei musulmani","nessuna delle risposte è corretta","gli edifici di culto della Chiesa cattolica"],"correct":3},{"id":"L026-26_8","lesson":"026","sourcePage":39,"sourceNumber":"10","code":"26_8","prompt":"L'ordinamento civile","options":["non disciplina la materia dell'edilizia religiosa, salvo in unico caso eccezionale","disciplina la materia dell'edilizia religiosa","nessuna delle risposte è corretta","non disciplina la materia dell'edilizia religiosa"],"correct":1},{"id":"L028-28_6","lesson":"028","sourcePage":40,"sourceNumber":"01","code":"28_6","prompt":"I controlli dello Stato sulla gestione patrimoniale degli enti ecclesiastici","options":["sono previsti dalla legge statale","sono previsti dalla Costituzione","sono previsti dalle leggi regionali","nessuna delle risposte è corretta"],"correct":0},{"id":"L028-20_9","lesson":"028","sourcePage":40,"sourceNumber":"02","code":"20_9","prompt":"L'articolo 43 della Costituzione prevede","options":["la proprietà è pubblica o privata. I beni economici appartengono allo Stato, ad enti o a privati","nessuna delle risposte è corretta","a fini di utilità generale la legge può riservare originariamente o trasferire, mediante espropriazione e salvo indennizzo, allo Stato, ad enti pubblici o a comunità di lavoratori o di utenti determinate imprese o categorie di imprese, che si riferiscano a servizi pubblici essenziali o a fonti di energia o a situazioni di monopolio ed abbiano carattere di preminente interesse generale","il carattere ecclesiastico e il fine di religione o di culto d'una associazione od istituzione non possono essere causa di speciali limitazioni legislative, né di speciali gravami fiscali per la sua costituzione, capacità giuridica e ogni forma di attività"],"correct":2},{"id":"L028-28_8","lesson":"028","sourcePage":40,"sourceNumber":"03","code":"28_8","prompt":"Nel caso della donazione a favore di un ente riconosciuto","options":["l'ente può sollecitamente accettare la donazione","nessuna delle risposte è corretta","l'ente deve accettare la donazione","l'ente accetta la donazione in automatico"],"correct":0},{"id":"L028-28_7","lesson":"028","sourcePage":40,"sourceNumber":"04","code":"28_7","prompt":"La legge 449/1984 prevede","options":["l'iscrizione degli enti appartenenti a confessione di minoranza nel registro delle persone giuridiche","l'iscrizione degli enti appartenenti a confessione di minoranza nel registro delle persone fisiche","nessuna delle risposte è corretta","l'iscrizione degli enti appartenenti a confessione di minoranza nel registro della pubblica amministrazione"],"correct":0},{"id":"L028-20_10","lesson":"028","sourcePage":40,"sourceNumber":"05","code":"20_10","prompt":"L'articolo 20 della Costituzione prevede","options":["il carattere ecclesiastico e il fine di religione o di culto d'una associazione od istituzione non possono essere causa di speciali limitazioni legislative, né di speciali gravami fiscali per la sua costituzione, capacità giuridica e ogni forma di attività.","la proprietà è pubblica o privata. I beni economici appartengono allo Stato, ad enti o a privati.","nessuna delle risposte è corretta","il carattere ecclesiastico e il fine di religione o di culto d'una associazione od istituzione non possono essere causa di speciali limitazioni legislative, né di speciali gravami fiscali per la sua costituzione, capacità giuridica e ogni forma di attività."],"correct":0},{"id":"L028-27_5","lesson":"028","sourcePage":40,"sourceNumber":"06","code":"27_5","prompt":"Il Concordato del 1929","options":["prevedeva la chiamata alle armi per tutti i religiosi","prevedeva l'esenzione dal servizio militare dei sacerdoti o dei religiosi solo su richiesta di questi","prevedeva l'esenzione in modo automatico dal servizio militare dei sacerdoti o dei religiosi","nessuna delle precedenti risposte è corretta"],"correct":2},{"id":"L028-27_3","lesson":"028","sourcePage":40,"sourceNumber":"07","code":"27_3","prompt":"Rientrano nella categoria dei ministri di culto","options":["i pastori, gli imam","i sacerdoti, i pastori, i rabbini o gli imam","nessuna delle risposte è corretta","i pastori, i sacerdoti"],"correct":1},{"id":"L028-27_2","lesson":"028","sourcePage":41,"sourceNumber":"08","code":"27_2","prompt":"La qualificazione di ministro di culto","options":["nessuna delle risposte è corretta","è essenzialmente penalistica, e presuppone la certificazione in senso conforme della rispettiva confessione religiosa","è essenzialmente civilistica, e presuppone la certificazione in senso conforme della rispettiva confessione religiosa","è essenzialmente civilistic."],"correct":2},{"id":"L028-27_1","lesson":"028","sourcePage":41,"sourceNumber":"09","code":"27_1","prompt":"Il ministro di culto","options":["fa parte dei ministri del Governo","ha una potestà spirituale, di magistero o di giurisdizione, su una porzione di fedeli, o comunque di appartenenti al culto","ha solo una potestà spirituale su una porzione di fedeli","nessuna delle risposte è corretta"],"correct":1},{"id":"L028-27_4","lesson":"028","sourcePage":41,"sourceNumber":"10","code":"27_4","prompt":"Tra gli ecclesiastici rientrano","options":["parroco, vice parroco e sacrestano","parroco e vice parroco","chierico, diacono, parroco, vescovo, etc..","nessuna delle risposte è corretta"],"correct":2},{"id":"L030-30_7","lesson":"030","sourcePage":42,"sourceNumber":"01","code":"30_7","prompt":"all'inizio l'insegnamento della religione a scuola","options":["era somministrato solo su testi approvati dallo Stato","era somministrato solo su testi approvati discrezionalmente dal preside della stessa scuola","nessuna delle risposte è corretta","era somministrato solo su testi approvati dalla Chiesa"],"correct":3},{"id":"L030-30_10","lesson":"030","sourcePage":42,"sourceNumber":"02","code":"30_10","prompt":"l'ora di religione nell'orario scolastico","options":["deve essere collocata in modo tale da evitare disagi,obbligatoriamente alla prima o all'ultima ora","deve essere collocata in modo da creare disagi agli studenti","nessuna delle risposte è corretta","deve essere collacata in modo tale da evitare disagi, ma non necessariamente alla prima o all'ultima ora"],"correct":3},{"id":"L030-30_9","lesson":"030","sourcePage":42,"sourceNumber":"03","code":"30_9","prompt":"dagli accordi di Villa Madama sono sorti due problemi spinosi","options":["la collocazione dell'ora di religione nell'orario scolastico; il problema di come abilitare i docenti di religione","nessuna delle risposte è corretta","la collocazione dell'ora di religione nell'orario scolastico; il valore curriculare dell'insegnamento della religione cattolica","il problema di come abilitare i docenti di religione; il valore curriculare dell'insegnamento della religione cattolica"],"correct":2},{"id":"L030-30_8","lesson":"030","sourcePage":42,"sourceNumber":"04","code":"30_8","prompt":"secondo quanto modificato dal Concordato","options":["nessuna delle precedenti risposte è corretta","l'insegnamento religioso è impartito quando lo studente o i genitori nell'ambito della loro responsabilità educativa - chiedano espressamente di esercitare il loro diritto di scelta e, quindi, di godere di tale insegnamento senza alcuna discriminazione","l'insegnamento religioso era assolutamente vietato in tutti gli istituti scolastici","l'insegnamento religioso è impartito quando lo studente (anche se minorenne) nell'ambito della sua responsabilità educativa - chieda espressamente di esercitare il suo diritto di scelta e, quindi, di godere di tale insegnamento senza alcuna discriminazione"],"correct":1},{"id":"L030-29_4","lesson":"030","sourcePage":42,"sourceNumber":"05","code":"29_4","prompt":"la funzione del supplemento di congrua","options":["era quella di garantire un decoroso sostentamento personale, essa veniva considerata una prestazione a carattere alimentare a carico dello Stato","nessuna delle risposte è corretta","era quella di garantire un decoroso sostentamento personale, essa veniva considerata una prestazione a carattere alimentare a carico del Fondo di culto","nessuna delle precedenti risposte è corretta"],"correct":0},{"id":"L030-30_6","lesson":"030","sourcePage":42,"sourceNumber":"06","code":"30_6","prompt":"l'articolo 33 disciplina","options":["i rapporti tra Stato e CHiesa","la libertà personale","tutte le precedenti sono vere","l'insegnamento"],"correct":3},{"id":"L030-29_5","lesson":"030","sourcePage":42,"sourceNumber":"07","code":"29_5","prompt":"la riforma della gestione patrimoniale è avvenuta","options":["tutte le precedenti sono vere","nel 1982","nel 1929","nel 1985"],"correct":3},{"id":"L030-29_3","lesson":"030","sourcePage":43,"sourceNumber":"08","code":"29_3","prompt":"il supplemento di congrua","options":["veniva versato dai cittadini a favore di quegli ecclesiastici il cui beneficio producesse redditi inferiori ad un certo minimo","nessuna delle risposte è corretta","veniva versato dallo Stato a favore di quegli ecclesiastici il cui beneficio producesse redditi inferiori ad un certo minimo","veniva versato dalla Chiesa a favore di quegli ecclesiastici il cui beneficio producesse redditi inferiori ad un certo minimo"],"correct":2},{"id":"L030-29_2","lesson":"030","sourcePage":43,"sourceNumber":"09","code":"29_2","prompt":"il sistema del beneficio","options":["presentava notevoli sperequazioni nel trattamento personale di tali funzionari","presentava notevoli sperequazioni nel trattamento economico di tali funzionari; infatti la retribuzione era collegata al reddito del beneficio, e quindi variava secondo l'entità del patrimonio della fondazione beneficiale (creando vescovi ricchi e vescovi poveri, parroci ricchi e parroci poveri)","era assolutamente equo nel trattamento economico di tali funzionari","nessuna delle risposte è corretta"],"correct":1},{"id":"L030-29_1","lesson":"030","sourcePage":43,"sourceNumber":"10","code":"29_1","prompt":"il beneficio è","options":["una dotazione personale il cui reddito serve a retribuire il funzionario ecclesiastico (posta in essere da un ente del tipo «fondazione»)","una dotazione mista il cui reddito serve a retribuire il funzionario ecclesiastico (posta in essere da un ente del tipo «fondazione»)","una dotazione patrimoniale il cui reddito serve a retribuire il funzionario ecclesiastico (posta in essere da un ente del tipo «fondazione»)","nessuna delle risposte è corretta"],"correct":2},{"id":"L032-31_5","lesson":"032","sourcePage":44,"sourceNumber":"01","code":"31_5","prompt":"Un provvedimento fondato su un generico contrasto tra il docente e le autorità accademiche sarebbe","options":["tutte le precedenti sono vere","valido","nullo","illegittimo"],"correct":3},{"id":"L032-32_8","lesson":"032","sourcePage":44,"sourceNumber":"02","code":"32_8","prompt":"nel Concordato del 1929","options":["nessuna delle precedenti risposte è corretta","il matrimonio era concepito come un istituto giuridico a sè","non disciplinava l'istituto del matrimonio","il matrimonio era concepito come un contratto"],"correct":1},{"id":"L032-31_1","lesson":"032","sourcePage":44,"sourceNumber":"03","code":"31_1","prompt":"gli insegnanti di religione","options":["hanno piena libertà nel'insegnamento","nessuna delle risposte è corretta","possono insegnare qualsiasi religione","devono rispettare l'indirizzo religioso della scuola"],"correct":3},{"id":"L032-32_10","lesson":"032","sourcePage":44,"sourceNumber":"04","code":"32_10","prompt":"con l'istituzione del matrimonio concordatario","options":["nessuna delle risposte è corretta","continuava ad esistere il matrimonio civile","scomparve definitivamente la forma del matrimonio civile","continuava ad esistere il matrimonio civile solo per gli individui extra-comunitari"],"correct":1},{"id":"L032-32_9","lesson":"032","sourcePage":44,"sourceNumber":"05","code":"32_9","prompt":"i Patti Lateranensi","options":["non modificarono nulla in materia di matrimonio","nessuna delle risposte è corretta","modificarono parzialmente la materia del matrimonio","modificarono completamente la materia matrimoniale"],"correct":3},{"id":"L032-32_7","lesson":"032","sourcePage":44,"sourceNumber":"06","code":"32_7","prompt":"Prima del Concordato del 1929","options":["nessuna delle risposte è corretta","non era prevista alcuna forma di matrimonio","era prevista una sola forma di matrimonio","erano previste più forme di matrimonio"],"correct":2},{"id":"L032-32_6","lesson":"032","sourcePage":44,"sourceNumber":"07","code":"32_6","prompt":"L'art. 39 della Costituzione","options":["afferma che la famiglia è fondata sul matrimonio","nessuna delle risposte è corretta","afferma che la fasmiglia è fondata sull'istruzione","afferma che la famiglia è fondata sul lavoro"],"correct":1},{"id":"L032-31_4","lesson":"032","sourcePage":45,"sourceNumber":"08","code":"31_4","prompt":"il provvedimento di non assegnazione dell'incarico","options":["deve essere motivato solo nella legittimità","nessuna delle risposte è corretta","deve essere motivato nel merito dall'organismo accademico competente","non deve essere mai motivato"],"correct":2},{"id":"L032-31_3","lesson":"032","sourcePage":45,"sourceNumber":"09","code":"31_3","prompt":"la Corte di Strasburgo ha condannato l'Italia","options":["perch'è l'università Bicocca di Milano ha negato l'incarico di insegnamento ad un Professore che da anni insegnava Filosofia del diritto, in mancanza del «gradimento» dell'autorità ecclesiastica","nessuna delle risposte è corretta","perch'è l'università Cattolica di Roma ha negato l'incarico di insegnamento ad un Professore che da anni insegnava Filosofia del diritto, in mancanza del «gradimento» dell'autorità ecclesiastica","perch'è l'università Cattolica di Milano ha negato l'incarico di insegnamento ad un Professore che da anni insegnava Filosofia del diritto, in mancanza del «gradimento» dell'autorità ecclesiastica"],"correct":3},{"id":"L032-31_2","lesson":"032","sourcePage":45,"sourceNumber":"10","code":"31_2","prompt":"La legge Casati","options":["prevedeva la facoltà per ciascuno studente di poter aderire o meno all'insegnamento della religione cattolica","prevedeva l'obbligatorietà dell'insegnamento della religione cattolica nelle scuole pubbliche","nessuna delle risposte è corretta","non prevedeva ancora l'insegnamento della religione cattolica nelle scuole"],"correct":1},{"id":"L034-33_5","lesson":"034","sourcePage":47,"sourceNumber":"01","code":"33_5","prompt":"il matrimonio ha come finalità","options":["la procreazione e l'educazione della prole","l'educazione della prole","nessuna delle risposte è corretta","la procreazione della prole"],"correct":0},{"id":"L034-34_8","lesson":"034","sourcePage":47,"sourceNumber":"02","code":"34_8","prompt":"Le cause sugli effetti puramente civili del matrimonio","options":["spettano al giudice penale","spettano al giudice ecclesiastico","nessuna delle risposte è corretta","spettano al giudice civile"],"correct":3},{"id":"L034-34_9","lesson":"034","sourcePage":47,"sourceNumber":"03","code":"34_9","prompt":"Nelle cause di nullità del matrimonio, che non siano riservate alla Sede Apostolica, sono competenti","options":["1° il tribunale del luogo in cui il matrimonio fu celebrato; 2° il tribunale del luogo in cui una o entrambe le parti hanno il domicilio o il quasi-domicilio; 3° il tribunale del luogo in cui di fatto si debba raccogliere la maggior parte delle prove","1° il tribunale del luogo in cui il matrimonio fu celebrato; 2° il tribunale del luogo in cui una o entrambe le parti hanno il domicilio o il quasi-domicilio","1° il tribunale del luogo in cui il matrimonio fu celebrato; 2° il tribunale del luogo in cui di fatto si debba raccogliere la maggior parte delle prove","nessuna delle risposte è corretta"],"correct":0},{"id":"L034-34_10","lesson":"034","sourcePage":47,"sourceNumber":"04","code":"34_10","prompt":"In ciascuna diocesi il giudice di prima istanza per le cause di nullità del matrimonio","options":["è il Vescovo diocesano","nessuna delle risposte è corretta","è il Parroco","è il Vescovo"],"correct":0},{"id":"L034-34_7","lesson":"034","sourcePage":47,"sourceNumber":"05","code":"34_7","prompt":"le cause matrimoniali dei battezzati","options":["tutte le precedenti sono vere","spettano al giudice penale","spettano al giudice ecclesiastico","spettano al giudice civile"],"correct":2},{"id":"L034-34_6","lesson":"034","sourcePage":47,"sourceNumber":"06","code":"34_6","prompt":"il processo matrimoniale","options":["nessuna delle risposte è corretta","è stato reso più complesso per evitare i divorzi","è stato reso più agile","non è stato mai riformato dal 1929"],"correct":2},{"id":"L034-33_3","lesson":"034","sourcePage":47,"sourceNumber":"07","code":"33_3","prompt":"il nuovo Concordato","options":["ha riconosciuto la giurisdizione ecclesiastica sulla nullità dei matrimoni civili","nessuna delle risposte è corretta","ha conservato il più rilevante privilegio ottenuto dalla Chiesa cattolica con i Patti del 1929, con il riconoscimento della giurisdizione ecclesiastica sulle nullità dei matrimoni canonici","ha riconosciuto la giurisdizione civile sulla nullità dei matrimoni canonici"],"correct":2},{"id":"L034-33_4","lesson":"034","sourcePage":48,"sourceNumber":"08","code":"33_4","prompt":"il Ca.1056 indica le proprietà del matrimonio","options":["unità","unità e indissolubilità","nessuna delle risposte è corretta","indissolubilità"],"correct":1},{"id":"L034-33_2","lesson":"034","sourcePage":48,"sourceNumber":"09","code":"33_2","prompt":"La trascrizione","options":["può cessare i suoi effetti solo ex nunc","può cessare i suoi effetti solo ex tunc","può cessare i suoi effetti sia ex tunc che ex nunc","nessuna delle risposte è corretta"],"correct":2},{"id":"L034-33_1","lesson":"034","sourcePage":48,"sourceNumber":"10","code":"33_1","prompt":"Il giudizio sulla trascrizione civile del matrimonio canonico","options":["è un esempio di giurisdizione mista","rientra nella giurisdizione del giudice dello Stato","nessuna delle risposte è corretta","rientra nella giurisdizione del giudice ecclesiastico"],"correct":1},{"id":"L036-36_8","lesson":"036","sourcePage":49,"sourceNumber":"01","code":"36_8","prompt":"se il procedimento di delibazione è richiesto da entrambe le parti questo inizia","options":["con atto di citazione che deve essere notificato a entrambe le parti","nessuna delle risposte è corretta","con una semplice domanda sottoscritta da entrambe le parti","con ricorso congiunto"],"correct":3},{"id":"L036-35_5","lesson":"036","sourcePage":49,"sourceNumber":"02","code":"35_5","prompt":"Allo stesso Vescovo diocesano compete giudicare la cause di nullità del matrimonio con il processo più breve ogniqualvolta","options":["nessuna delle risposte è corretta","1° ricorrano circostanze di fatti e di persone, sostenute da testimonianze o documenti, che non richiedano una inchiesta o una istruzione più accurata, e rendano manifesta la nullità","1° la domanda sia proposta da entrambi i coniugi o da uno di essi, col consenso dell'altro","1° la domanda sia proposta da entrambi i coniugi o da uno di essi, col consenso dell'altro; 2° ricorrano circostanze di fatti e di persone, sostenute da testimonianze o documenti, che non richiedano una inchiesta o una istruzione più accurata, e rendano manifesta la nullità"],"correct":3},{"id":"L036-36_9","lesson":"036","sourcePage":49,"sourceNumber":"03","code":"36_9","prompt":"all'atto introduttivo devono essere allegati","options":["Decreto di esecutività della Segnatura Apostolica; Atto di matrimonio.","Sentenza di nullità ecclesiastica di 3°grado; Decreto di ratifica del Tribunale di Appello; Decreto di esecutività della Segnatura Apostolica; Atto di matrimonio.","Sentenza di nullità ecclesiastica di 1°grado; Decreto di ratifica del Tribunale di Appello","Sentenza di nullità ecclesiastica di 1°grado; Decreto di ratifica del Tribunale di Appello; Decreto di esecutività della Segnatura Apostolica; Atto di matrimonio."],"correct":3},{"id":"L036-36_10","lesson":"036","sourcePage":49,"sourceNumber":"04","code":"36_10","prompt":"nel caso non vi sia stata la duplex sententia conformis nei primi due gradi, nell'atto introduttivo occorrerà allegare","options":["Sentenza di nullità ecclesiastica di 1°grado; Decreto di ratifica del Tribunale di Appello; Decreto di esecutività della Segnatura Apostolica; Atto di matrimonio; la sentenza della Rota Romana","nessuna delle risposte è corretta","Decreto di esecutività della Segnatura Apostolica; Atto di matrimonio; la sentenza della Rota Romana","Sentenza di nullità ecclesiastica di 1°grado; Decreto di ratifica del Tribunale di Appello; Decreto di esecutività della Segnatura Apostolica"],"correct":0},{"id":"L036-36_7","lesson":"036","sourcePage":49,"sourceNumber":"05","code":"36_7","prompt":"se il procedimento di delibazione è richiesto da una delle parti questo inizia","options":["nessuna delle precedenti risposte è corretta","con un ricorso","con atto di citazione","con un atto amministrativo"],"correct":2},{"id":"L036-36_6","lesson":"036","sourcePage":49,"sourceNumber":"06","code":"36_6","prompt":"il procedimento di delibazione nella forma introduttiva","options":["è sempre sdoppiato","è sdoppiato a seconda che la delibazione sia richiesta da entrambi o da una sola delle parti","nessuna delle risposte è corretta","è sdoppiato solo se sia richiesto da una delle parti"],"correct":1},{"id":"L036-35_1","lesson":"036","sourcePage":49,"sourceNumber":"07","code":"35_1","prompt":"La sentenza che per la prima volta ha dichiarato la nullità del matrimonio","options":["non è mai esecutiva","diventa esecutiva","nessuna delle risposte è corretta","è esecutiva solo se non impugnata"],"correct":3},{"id":"L036-35_4","lesson":"036","sourcePage":50,"sourceNumber":"08","code":"35_4","prompt":"Non appena la sentenza è divenuta esecutiva","options":["il Vicario giudiziale la deve notificare all'Ordinario del luogo in cui fu celebrato il matrimonio","nessuna delle risposte è corretta","il Vescovo giudiziale la deve notificare all'Ordinario del luogo in cui fu celebrato il matrimonio","il Parroco la deve notificare all'Ordinario del luogo in cui fu celebrato il matrimonio"],"correct":0},{"id":"L036-35_3","lesson":"036","sourcePage":50,"sourceNumber":"09","code":"35_3","prompt":"se l'appello è stato ammesso","options":["nessuna delle risposte è corretta","si procede con le regole dell'appello","si deve procedere allo stesso modo come in prima istanza, senza i dovuti adattamenti","si deve procedere allo stesso modo come in prima istanza, con i dovuti adattamenti"],"correct":3},{"id":"L036-35_2","lesson":"036","sourcePage":50,"sourceNumber":"10","code":"35_2","prompt":"in appello, il tribunale collegiale","options":["conferma con proprio decreto la sentenza di prima istanza se l'appello risulta proposto nei termini prescritti dalla legge","conferma con proprio decreto la sentenza di prima istanza se l'appello risulta manifestamente dilatorio","conferma con proprio decreto la sentenza di prima istanza se l'appello risulta manifestamente infondato","nessuna delle risposte è corretta"],"correct":1},{"id":"L038-38_7","lesson":"038","sourcePage":51,"sourceNumber":"01","code":"38_7","prompt":"in Danimarca la chiesa nazionale è","options":["tutte le precedenti sono vere","la Chiesa buddista","la Chiesa evangelica luterana","la Chiesa cattolica"],"correct":2},{"id":"L038-37_3","lesson":"038","sourcePage":51,"sourceNumber":"02","code":"37_3","prompt":"nel caso di mancato rispetto dei principi fondamentali da parte dei paesi aderenti","options":["non sono applicate delle multe","vengono applicate delle sanzioni","non sono applicate delle sanzioni","non sono applicate delle sanzioni, vengono fatti solo dei richiami formali"],"correct":1},{"id":"L038-38_6","lesson":"038","sourcePage":51,"sourceNumber":"03","code":"38_6","prompt":"Paesi con la religione di Stato (unionisti)","options":["nessuna delle risposte è corretta","sono quelli in cui l'assetto costituzionale, per ragioni storiche, non prevede una sola confessione quale culto ufficiale.","sono quelli in cui l'assetto costituzionale, per ragioni storiche, prevede una sola confessione quale culto ufficiale, comportante la partecipazione dell'autorità politica al governo interno del culto di Stato","sono quelli in cui l'assetto costituzionale, per ragioni storiche, prevede una sola confessione quale culto ufficiale (in particolare quella cattolica), comportante la partecipazione dell'autorità politica al governo interno del culto di Stato"],"correct":2},{"id":"L038-38_8","lesson":"038","sourcePage":51,"sourceNumber":"04","code":"38_8","prompt":"a Cipro la confessione nazionale","options":["tutte le precedenti sono vere","è quella cattolica","è quella luterana","è quella monoteista"],"correct":3},{"id":"L038-38_9","lesson":"038","sourcePage":51,"sourceNumber":"05","code":"38_9","prompt":"in Inghilterra la Chiesa ufficiale è","options":["tutte le precedenti sono vere","la Chiesa ebraica","la Chiesa cattolica","la Chiesa anglicana"],"correct":3},{"id":"L038-38_10","lesson":"038","sourcePage":51,"sourceNumber":"06","code":"38_10","prompt":"in Galles e in Irlanda del nord la Chiesa ufficiale è","options":["la chiesa anglicana","nessuna Chiesa gode di un particolare status","nessuna delle risposte è corretta","la chiesa cattolica"],"correct":1},{"id":"L038-37_2","lesson":"038","sourcePage":51,"sourceNumber":"07","code":"37_2","prompt":"l'Unione Europea si fonda","options":["sui valori del rispetto della dignità umana","sui valori del rispetto della dignità umana, della libertà, della democrazia, dell'uguaglianza, dello Stato di diritto ed e il rispetto dei diritti umani, compresi i diritti delle persone appartenenti a minoranze","sui valori del rispetto","sui valori del rispetto della dignità umana, della libertà, della democrazia"],"correct":1},{"id":"L038-37_1","lesson":"038","sourcePage":52,"sourceNumber":"08","code":"37_1","prompt":"l'idea della Costituzione europea è tramontata a causa","options":["delle bocciature di olanda e inghilterra","delle bocciature di olanda e francia","delle bocciature di italia e francia","nessuna delle risposte è corretta"],"correct":1},{"id":"L038-37_4","lesson":"038","sourcePage":52,"sourceNumber":"09","code":"37_4","prompt":"secondo la Convenzione Europea dei Diritti dell'Uomo","options":["nessuna delle precedenti risposte è corretta","l'Unione aderisce alla Convenzione europea per la salvaguardia dei diritti dell'uomo e delle libertà fondamentali","l'Unione aderisce alla Convenzione europea per la tutela dei diritti dell'uomo e delle libertà fondamentali","l'Unione non aderisce alla Convenzione europea per la salvaguardia dei diritti dell'uomo e delle libertà fondamentali"],"correct":1},{"id":"L038-37_5","lesson":"038","sourcePage":52,"sourceNumber":"10","code":"37_5","prompt":"il divieto di discriminazione","options":["è principio su cui si basa l'ONU","è già di per sé contenuto nel generale principio di uguaglianza, che è uno di quelli su cui si fonda l'Unione Europea","è principio su cui si basa l'Unione Europea","è già di per sé contenuto nel generale principio di uguaglianza"],"correct":1},{"id":"L040-40_9","lesson":"040","sourcePage":53,"sourceNumber":"01","code":"40_9","prompt":"I cappellani arruolati nelle Forze armate","options":["assumono il grado di sottoufficiale","nessuna delle precedenti risposte è corretta","assumono il grado di sottoufficiale","assumono il grado di ufficiale"],"correct":3},{"id":"L040-40_8","lesson":"040","sourcePage":53,"sourceNumber":"02","code":"40_8","prompt":"L'Ordinario militare per l'Italia","options":["è un Parroco designato, previe consultazioni confidenziali, dal Papa e nominato con decreto del Presidente della Repubblica, nelle cui mani presta giuramento","è un Arcivescovo designato, previe consultazioni confidenziali, dal Papa e nominato con decreto del Presidente della Repubblica, nelle cui mani presta giuramento","è il Papa","nessuna delle risposte è corretta"],"correct":1},{"id":"L040-40_7","lesson":"040","sourcePage":53,"sourceNumber":"03","code":"40_7","prompt":"l'Ordinariato militare in Italia","options":["è considerato una Chiesa particolare, parificato alla diocesi","nessuna delle risposte è corretta","non è considerato una Chiesa","è considerato una Chiesa"],"correct":0},{"id":"L040-40_6","lesson":"040","sourcePage":53,"sourceNumber":"04","code":"40_6","prompt":"L'assistenza spirituale per gli appartenenti alle Forze Armate di confessione cattolica","options":["nessuna delle risposte è corretta","non è mai prevista","è prevista solo in casi eccezionali","è prevista"],"correct":3},{"id":"L040-39_5","lesson":"040","sourcePage":53,"sourceNumber":"05","code":"39_5","prompt":"Con la convenzione di salvaguardia dei diritti dell'uomo e delle libertà fondamentali si riconoscono alcuni diritti tra cui","options":["il diritto alla vita","nessuna delle risposte è corretta","il diritto di manifestare il proprio pensiero","il diritto di associazione"],"correct":0},{"id":"L040-39_4","lesson":"040","sourcePage":53,"sourceNumber":"06","code":"39_4","prompt":"La convenzione di salvaguardia dei diritti dell'uomo e delle libertà fondamentali","options":["entrò in vigore nel 1951","entrò in vigore nel 1950","nessuna delle risposte è corretta","entrò in vigore nel 1949"],"correct":1},{"id":"L040-39_3","lesson":"040","sourcePage":53,"sourceNumber":"07","code":"39_3","prompt":"La legge del 2004","options":["nessuna delle risposte è corretta","applica rigidamente il principio di laicità nelle scuole private francesi","applica rigidamente il principio di laicità nelle scuole pubbliche francesi, proibendo agli studenti di esibire e/o ostentare simboli che rivelino la loro fede","applica rigidamente il principio di laicità nelle scuole private francesi, proibendo agli studenti di esibire e/o ostentare simboli che rivelino la loro fede"],"correct":2},{"id":"L040-39_2","lesson":"040","sourcePage":54,"sourceNumber":"08","code":"39_2","prompt":"La legge Debrè","options":["nessuna delle risposte è corretta","scontentò i laicisti","accontentò i laicisti","scontentò sia laicisti che i cattolici"],"correct":3},{"id":"L040-39_1","lesson":"040","sourcePage":54,"sourceNumber":"09","code":"39_1","prompt":"Quali scuole introdusse la legge Debrè","options":["con contratto di associazione con lo Stato, cui è erogato un contributo finanziario limitatamente ai corsi conformi ai programmi pubblici e purché siano accolti nella scuola tutti gli alunni senza distinzioni di origine, di fede religiosa o di opinione e che sia rispettata la libertà di coscienza.","nessuna delle risposte è corretta","a contratto semplice, che rimangono estranee allo Stato; con contratto di associazione con lo Stato, cui è erogato un contributo finanziario limitatamente ai corsi conformi ai programmi pubblici e purché siano accolti nella scuola tutti gli alunni senza distinzioni di origine, di fede religiosa o di opinione e che sia rispettata la libertà di coscienza.","a contratto semplice, che rimangono estranee allo Stato"],"correct":2},{"id":"L040-40_10","lesson":"040","sourcePage":54,"sourceNumber":"10","code":"40_10","prompt":"Alla Polizia di Stato è garantita","options":["la stessa assistenza dei militari","la stessa assistenza garantita ai militari ma con delle limitazioni","nessuna delle risposte è corretta","nessuna assistenza"],"correct":1},{"id":"L042-42_9","lesson":"042","sourcePage":55,"sourceNumber":"01","code":"42_9","prompt":"La parola LAOGAI significa","options":["riforma attraverso il lavoro","riforma attraverso la preghiera","riforma attraverso la politica","nessuna delle risposte è corretta"],"correct":0},{"id":"L042-42_10","lesson":"042","sourcePage":55,"sourceNumber":"02","code":"42_10","prompt":"Il sistema dei LAOGAI è","options":["nessuna delle risposte è corretta","ad oggi già sviluppato","ad oggi ancora in fase embrionale","ad oggi in pieno sviluppo"],"correct":3},{"id":"L042-41_2","lesson":"042","sourcePage":55,"sourceNumber":"03","code":"41_2","prompt":"in Cina le organizzazioni confessionali","options":["non devono essere soggette ad alcuna dominazione straniera solo in casi specificamente previsti","nessuna delle risposte è corretta","devono essere soggette alla dominazione straniera","non devono essere soggette ad alcuna dominazione straniera"],"correct":3},{"id":"L042-41_3","lesson":"042","sourcePage":55,"sourceNumber":"04","code":"41_3","prompt":"la religione tradizionale cinese","options":["è quella confuciana","è quella cattolica","nessuna delle risposte è corretta","è quella protestante"],"correct":0},{"id":"L042-41_4","lesson":"042","sourcePage":55,"sourceNumber":"05","code":"41_4","prompt":"sul piano giuridico le principali religioni che in Cina godono di alcune garanzie sono","options":["nessuna delle risposte è corretta","il taoismo, l'islam, il cristianesimo (cattolico e protestante)","il buddhismo, il taoismo, l'islam, il cristianesimo (cattolico e protestante)","il buddhismo, il taoismo, l'islam"],"correct":2},{"id":"L042-41_5","lesson":"042","sourcePage":55,"sourceNumber":"06","code":"41_5","prompt":"Il carattere insieme comunista e nazionalista del regime cinese","options":["fa si che la religione non è asservita ai bisogni del sistema e non è controllata strettamente","nessuna delle precedenti risposte è corretta","fa si che la religione non è asservita ai bisogni del sistema è controllata strettamente","fa si che la religione è asservita ai bisogni del sistema e controllata strettamente, con frequenti episodi di persecuzione"],"correct":3},{"id":"L042-42_6","lesson":"042","sourcePage":55,"sourceNumber":"07","code":"42_6","prompt":"l'estratto della lettera citata nella lezione 42 è scritta","options":["nessuna delle risposte è corretta","da papa Francesco","da papa Benedetto XVI","da papa Giovanni Paolo II"],"correct":2},{"id":"L042-42_7","lesson":"042","sourcePage":56,"sourceNumber":"08","code":"42_7","prompt":"\"Come Pastore universale della Chiesa\", il Santo padre ringrazia","options":["\"il primo ministro cinese\"","\"il Signore\"","nessuna delle risposte è corretta","\"l'Imperatore cinese"],"correct":1},{"id":"L042-42_8","lesson":"042","sourcePage":56,"sourceNumber":"09","code":"42_8","prompt":"L'estratto della lettera del papa citata nella lezione 42 è stata scritta nel","options":["nessuna delle risposte è corretta","2017","2007","1997"],"correct":2},{"id":"L042-41_1","lesson":"042","sourcePage":56,"sourceNumber":"10","code":"41_1","prompt":"lo Stato socialista","options":["è lo Stato che rafforza la costruzione della civiltà politica socialista attraverso la diffusione dell'istruzione in alti ideali e di moralità","è lo Stato che rafforza la costruzione della civiltà spirituale socialista attraverso la diffusione dell'istruzione in alti ideali e di moralità","nessuna delle risposte è corretta","è lo Stato che rafforza la costruzione della civiltà terrena socialista attraverso la diffusione dell'istruzione in alti ideali e di moralità"],"correct":1},{"id":"L044-44_6","lesson":"044","sourcePage":57,"sourceNumber":"01","code":"44_6","prompt":"il nostro ordinamento punisce penalmente il maltrattamento degli animali","options":["sempre","mai","solo in alcuni casi","nessuna delle risposte è corretta"],"correct":2},{"id":"L044-44_10","lesson":"044","sourcePage":57,"sourceNumber":"02","code":"44_10","prompt":"nella regione della Catalunya è stata abolita la corrida?","options":["forse","nessuna delle precedenti risposte è corretta","si","no"],"correct":2},{"id":"L044-44_9","lesson":"044","sourcePage":57,"sourceNumber":"03","code":"44_9","prompt":"nell'ambito della bioetica l'attenzione agli animali è progressivamente maturata","options":["falso","nessuna delle risposte è corretta","vero, però solo nel caso in cui vi sia un maltrattamento esagerato","vero"],"correct":3},{"id":"L044-44_8","lesson":"044","sourcePage":57,"sourceNumber":"04","code":"44_8","prompt":"sul maltrattamento degli animali, in Italia è intervenuta","options":["la Corte Costituzionale","la Corte dei Conti","il CSM","la Corte di Cassazione"],"correct":3},{"id":"L044-44_7","lesson":"044","sourcePage":57,"sourceNumber":"05","code":"44_7","prompt":"per il maltrattamento di animali l'ordinamento italiano prevede","options":["la reclusione da tre mesi a un anno o la multa da 3.000,00 a 15.000.00","la reclusione da 5 mesi fino a 24 anni","nessuna delle risposte è corretta","può prevedere nei casi più gravi anche la pena dell'ergastolo"],"correct":0},{"id":"L044-43_2","lesson":"044","sourcePage":57,"sourceNumber":"06","code":"43_2","prompt":"gli Arreglos sono","options":["firmati per la situazione brasiliana","nessuna delle risposte è corretta","firmati per la situazione argentina","firmati per la situazione messicana"],"correct":3},{"id":"L044-43_5","lesson":"044","sourcePage":57,"sourceNumber":"07","code":"43_5","prompt":"dopo gli Arreglos i rapporti tra lo Stato messicano e la Chiesa","options":["nessuna delle risposte è corretta","riamasero tesi","si sanarono definitivamente","rimasero tesi nel senso che iniziarono le persecuzioni contro la Chiesa"],"correct":1},{"id":"L044-43_4","lesson":"044","sourcePage":58,"sourceNumber":"08","code":"43_4","prompt":"con gli Arreglos si decise che","options":["nessuna delle risposte è corretta","tutte le leggi cattoliche rimanevano in vigore","tutte le leggi anticattoliche rimanevano in vigore","rimanevano in vigore solo alcune leggi anticattoliche"],"correct":2},{"id":"L044-43_3","lesson":"044","sourcePage":58,"sourceNumber":"09","code":"43_3","prompt":"con gli Arreglos si prevedeva","options":["l'inizio della ribellione messicana","l'immediato cessate il fuoco e il disarmo degli insorti","entrambe le risposte sono corrette","l'immediata guerra contro lo Stato città del Vaticano"],"correct":1},{"id":"L044-43_1","lesson":"044","sourcePage":58,"sourceNumber":"10","code":"43_1","prompt":"gli Arreglos sono","options":["contratti","accordi","atti unilaterali","nessuna delle risposte è corretta"],"correct":1},{"id":"L046-45_3","lesson":"046","sourcePage":60,"sourceNumber":"01","code":"45_3","prompt":"con la legge Crispi","options":["le strutture confessionali vengono trasformate in Istituzioni pubbliche di assistenza e beneficienza","la materia dell'assistenza e della beneficienza viene attratta fra quelle di stretta competenza statale, e le strutture confessionali vengono trasformate in Istituzioni pubbliche di assistenza e beneficienza","lla materia dell'assistenza e della beneficienza viene attratta fra quelle di stretta competenza statale","nessuna delle risposte è corretta"],"correct":1},{"id":"L046-45_1","lesson":"046","sourcePage":60,"sourceNumber":"02","code":"45_1","prompt":"la legge Crispi disciplinava","options":["la materia dell'insegnamento della religione a scuola","nessuna delle risposte è corretta","la materia dell'assistenza e della beneficienza","il rapporto tra politica e religione"],"correct":2},{"id":"L046-45_2","lesson":"046","sourcePage":60,"sourceNumber":"03","code":"45_2","prompt":"la legge Crispi è stata emanata nel","options":["1990","1890","1899","2019"],"correct":1},{"id":"L046-46_8","lesson":"046","sourcePage":60,"sourceNumber":"04","code":"46_8","prompt":"Con la CEDU","options":["Gli Stati riconoscono e garantiscono con le loro disposizioni interne i diritti fondamentali civili e politici estesi sia ai loro cittadini, sia tutti coloro che, anche temporaneamente, ricadono nella loro giurisdizione","Gli Stati riconoscono e garantiscono con le loro disposizioni interne i diritti fondamentali civili e politici estesi solo ai loro cittadini","nessuna delle risposte precedenti è corretta","Gli Stati riconoscono e garantiscono con le loro disposizioni esterne i diritti fondamentali civili e politici estesi solo ai loro cittadini"],"correct":0},{"id":"L046-45_4","lesson":"046","sourcePage":60,"sourceNumber":"05","code":"45_4","prompt":"IPAB sta per","options":["Istituzioni private di assistenza e beneficienza","nessuna delle risposte è corretta","Istituzioni pubbliche di assistenza e beneficienza","Istituzioni pubbliche di assistenza bancaria"],"correct":2},{"id":"L046-46_6","lesson":"046","sourcePage":60,"sourceNumber":"06","code":"46_6","prompt":"la CEDU enrò in vigore nel","options":["1960","1948","1950","nessuna delle risposte è corretta"],"correct":2},{"id":"L046-46_7","lesson":"046","sourcePage":60,"sourceNumber":"07","code":"46_7","prompt":"l'originaria convenzione (CEDU)","options":["è stata integrata negli anni","nessuna delle risposte è corretta","non è stata mai integrata","è stata integrata solo nella parte dei diritti inviolabili dell'uomo"],"correct":0},{"id":"L046-46_9","lesson":"046","sourcePage":61,"sourceNumber":"08","code":"46_9","prompt":"Con la CEDU sono assicurati una serie di diritti tra cui:","options":["il diritto alla morte senza l diritto ad un processo equo; il rispetto della vita privata e familiare il diritto di libertà di pensiero, di coscienza e di religione; il diritto al rispetto dei propri beni","il diritto alla vita; il diritto ad un processo equo; il rispetto della vita privata e familiare il diritto di libertà di pensiero, di coscienza e di religione; il diritto al rispetto dei propri beni","il diritto alla vita, il diritto ad una processo equo","nessuna delle risposte è corretta"],"correct":1},{"id":"L046-46_10","lesson":"046","sourcePage":61,"sourceNumber":"09","code":"46_10","prompt":"la CEDU","options":["è stata recepita tramite atto apposito dagli Stati contraenti","nessuna delle risposte è corretta","è stata automaticamente recepita dagli Stati contraenti","non è stata ad oggi ancora recepita dagli Stati contraenti"],"correct":0},{"id":"L046-45_5","lesson":"046","sourcePage":61,"sourceNumber":"10","code":"45_5","prompt":"con la legge Crispi si afferma","options":["un quasi monopolio dell'assistenza da parte della Chiesa","un monopolio dell'assistenza da parte dello Stato","un quasi monopolio dell'assistenza da parte dello Stato","nessuna delle risposte precedenti è corretta"],"correct":2},{"id":"L048-48_7","lesson":"048","sourcePage":62,"sourceNumber":"01","code":"48_7","prompt":"la Santa Sede viene esclusa dalla Conferenza dell'Aja nel","options":["1990","1988","2019","1989"],"correct":3},{"id":"L048-48_10","lesson":"048","sourcePage":62,"sourceNumber":"02","code":"48_10","prompt":"lo Santa Sede partecipa dal 1929 ad oggi","options":["alla elaborazione di tutte le Convenzioni internazionali","alla elaborazione di tutte le Convenzioni internazionali","nessuna delle risposte precedenti è corretta","alla elaborazione solo di alcune Convenzioni internazionali"],"correct":3},{"id":"L048-48_9","lesson":"048","sourcePage":62,"sourceNumber":"03","code":"48_9","prompt":"dai Patti Lateranensi trae beneficio","options":["solo lo Stato italiano","sia lo Stato italiano che quello pontificio","tutte le precedenti sono vere","solo lo Stato pontificio"],"correct":1},{"id":"L048-48_8","lesson":"048","sourcePage":62,"sourceNumber":"04","code":"48_8","prompt":"i Patti Lateranensi sono emanati nel","options":["1929","1989","1984","2019"],"correct":0},{"id":"L048-47_4","lesson":"048","sourcePage":62,"sourceNumber":"05","code":"47_4","prompt":"secondo il criterio gerarchico","options":["la fonte alla base della gerarchia è la Costituzione","la fonte al vertice della gerarchia è la Costituzione","la fonte al vertice della gerarchia è il Trattato","nessuna delle risposte è corretta"],"correct":1},{"id":"L048-48_6","lesson":"048","sourcePage":62,"sourceNumber":"06","code":"48_6","prompt":"la Santa Sede è","options":["nessuna delle risposte è corretta","è un soggetto di diritto pubblico","un soggetto di diritto internazionale","non è un soggetto di diritto internazionale"],"correct":2},{"id":"L048-47_5","lesson":"048","sourcePage":62,"sourceNumber":"07","code":"47_5","prompt":"tra le fonti primarie rientrano","options":["solo le leggi e gli atti avente forza di legge","solo le leggi","le leggi e gli atti avente forza di legge, ivi compreso il referendum abrogativo","nessuna delle risposte è corretta"],"correct":2},{"id":"L048-47_3","lesson":"048","sourcePage":63,"sourceNumber":"08","code":"47_3","prompt":"la distinzione principale tra le fonti è quella che prevede la differenza tra","options":["fonti di cognizione e fonti di produzione","fonti di produzione e fonti sulla produzione","nessuna delle risposte è corretta","fonti terrene e fonti religiose"],"correct":0},{"id":"L048-47_2","lesson":"048","sourcePage":63,"sourceNumber":"09","code":"47_2","prompt":"il diritto ecclesiastico e il diritto canonico sono uguali?","options":["assolutamente no","assolutamente si","nessuna delle risposte è corretta","no perchè il diritto canonico è il complesso delle norme di diversa origine e valore contenute pressoché in tutti i settori dell'ordinamento italiano per disciplinare i rapporti tra la Repubblica Italiana e le confessioni religiose nel suo territorio; mentre il diritto ecclesiastico è l'ordinamento giuridico interno e sovrano della Chiesa Cattolica, che regola i rapporti tra i suoi fedeli e in particolare lo status dei consacrati"],"correct":0},{"id":"L048-47_1","lesson":"048","sourcePage":63,"sourceNumber":"10","code":"47_1","prompt":"il diritto ecclesiastico italiano è definito come complesso delle norme di diversa origine e valore contenute pressoché in tutti i settori dell'ordinamento italiano per disciplinare i rapporti tra la Repubblica Italiana e le confessioni religiose nel suo territorio","options":["nessuna delle risposte è corretta","falso","vero","la definizione indicata non è precisa"],"correct":2}],"open":[{"id":"L002-OPEN-11","lesson":"002","sourcePage":5,"sourceNumber":"11","prompt":"l'art.7 della Costituzione"},{"id":"L002-OPEN-12","lesson":"002","sourcePage":5,"sourceNumber":"12","prompt":"l'art.8 della Costituzione"},{"id":"L003-OPEN-01","lesson":"003","sourcePage":6,"sourceNumber":"01","prompt":"la gerarchia delle fonti"},{"id":"L003-OPEN-02","lesson":"003","sourcePage":6,"sourceNumber":"02","prompt":"fonti del diritto"},{"id":"L004-OPEN-11","lesson":"004","sourcePage":8,"sourceNumber":"11","prompt":"l'unionismo precristiano"},{"id":"L004-OPEN-12","lesson":"004","sourcePage":8,"sourceNumber":"12","prompt":"il dualismo cristiano"},{"id":"L005-OPEN-01","lesson":"005","sourcePage":9,"sourceNumber":"01","prompt":"contenuto e strutura del Corpus iuris civilis"},{"id":"L005-OPEN-02","lesson":"005","sourcePage":9,"sourceNumber":"02","prompt":"la nascita del potere temporale della Chiesa"},{"id":"L006-OPEN-11","lesson":"006","sourcePage":11,"sourceNumber":"11","prompt":"il grande scisma"},{"id":"L007-OPEN-01","lesson":"007","sourcePage":12,"sourceNumber":"01","prompt":"estratto delle tesi di Lutero"},{"id":"L007-OPEN-02","lesson":"007","sourcePage":12,"sourceNumber":"02","prompt":"riforma e controriforma"},{"id":"L008-OPEN-11","lesson":"008","sourcePage":14,"sourceNumber":"11","prompt":"le leggi Siccardi"},{"id":"L008-OPEN-12","lesson":"008","sourcePage":14,"sourceNumber":"12","prompt":"le leggi eversive"},{"id":"L008-OPEN-13","lesson":"008","sourcePage":14,"sourceNumber":"13","prompt":"lo Statuto Albertino"},{"id":"L009-OPEN-01","lesson":"009","sourcePage":15,"sourceNumber":"01","prompt":"la legge delle guarentigie"},{"id":"L009-OPEN-02","lesson":"009","sourcePage":15,"sourceNumber":"02","prompt":"la questione romana"},{"id":"L009-OPEN-03","lesson":"009","sourcePage":15,"sourceNumber":"03","prompt":"la debellatio dello Stato Pontificio"},{"id":"L010-OPEN-11","lesson":"010","sourcePage":17,"sourceNumber":"11","prompt":"il non expedit"},{"id":"L011-OPEN-01","lesson":"011","sourcePage":18,"sourceNumber":"01","prompt":"il Concordato"},{"id":"L011-OPEN-02","lesson":"011","sourcePage":18,"sourceNumber":"02","prompt":"il Trattato"},{"id":"L011-OPEN-03","lesson":"011","sourcePage":18,"sourceNumber":"03","prompt":"la struttura dei Patti Lateranensi"},{"id":"L011-OPEN-04","lesson":"011","sourcePage":18,"sourceNumber":"04","prompt":"la Convenzione finanziaria"},{"id":"L011-OPEN-05","lesson":"011","sourcePage":18,"sourceNumber":"05","prompt":"i Patti Lateranensi del 1929"},{"id":"L011-OPEN-06","lesson":"011","sourcePage":18,"sourceNumber":"06","prompt":"la fine della questione romana"},{"id":"L014-OPEN-11","lesson":"014","sourcePage":22,"sourceNumber":"11","prompt":"la L.222/1985"},{"id":"L014-OPEN-12","lesson":"014","sourcePage":22,"sourceNumber":"12","prompt":"gli accordi di Villa Madama"},{"id":"L015-OPEN-01","lesson":"015","sourcePage":23,"sourceNumber":"01","prompt":"libertà religiosa (art.19 Cost.)"},{"id":"L015-OPEN-02","lesson":"015","sourcePage":23,"sourceNumber":"02","prompt":"uguaglianza delle confessioni e laicità dello Stato"},{"id":"L016-OPEN-11","lesson":"016","sourcePage":25,"sourceNumber":"11","prompt":"le intese"},{"id":"L016-OPEN-12","lesson":"016","sourcePage":25,"sourceNumber":"12","prompt":"le confessioni acattoliche"},{"id":"L016-OPEN-13","lesson":"016","sourcePage":25,"sourceNumber":"13","prompt":"i culti al di fuori delle intese"},{"id":"L017-OPEN-01","lesson":"017","sourcePage":26,"sourceNumber":"01","prompt":"i trattamenti sanitari obbligatori"},{"id":"L017-OPEN-02","lesson":"017","sourcePage":26,"sourceNumber":"02","prompt":"l'obiezione di coscienza del medico"},{"id":"L017-OPEN-03","lesson":"017","sourcePage":26,"sourceNumber":"03","prompt":"libertà di coscienza e diritto di obiezione"},{"id":"L018-OPEN-11","lesson":"018","sourcePage":28,"sourceNumber":"11","prompt":"libertà di culto, limiti e agevolazioni"},{"id":"L019-OPEN-01","lesson":"019","sourcePage":29,"sourceNumber":"01","prompt":"tutela della privacy"},{"id":"L019-OPEN-02","lesson":"019","sourcePage":29,"sourceNumber":"02","prompt":"libertà di propaganda e proselitismo"},{"id":"L020-OPEN-11","lesson":"020","sourcePage":31,"sourceNumber":"11","prompt":"processi di integrazione europea"},{"id":"L020-OPEN-12","lesson":"020","sourcePage":31,"sourceNumber":"12","prompt":"il crocifisso"},{"id":"L021-OPEN-01","lesson":"021","sourcePage":32,"sourceNumber":"01","prompt":"le garanzie reali riconosciute al SCV"},{"id":"L021-OPEN-02","lesson":"021","sourcePage":32,"sourceNumber":"02","prompt":"le guarentigie personali"},{"id":"L021-OPEN-03","lesson":"021","sourcePage":32,"sourceNumber":"03","prompt":"le caratteristiche del SCV"},{"id":"L021-OPEN-04","lesson":"021","sourcePage":32,"sourceNumber":"04","prompt":"le differenze tra lo Stato Città del Vaticano e gli altri Stati"},{"id":"L021-OPEN-05","lesson":"021","sourcePage":32,"sourceNumber":"05","prompt":"i confini dello Stato Città del Vaticano"},{"id":"L021-OPEN-06","lesson":"021","sourcePage":32,"sourceNumber":"06","prompt":"la notificazione degli atti"},{"id":"L021-OPEN-07","lesson":"021","sourcePage":32,"sourceNumber":"07","prompt":"il regime di Piazza San Pietro"},{"id":"L021-OPEN-08","lesson":"021","sourcePage":32,"sourceNumber":"08","prompt":"i rapporti giudiziari tra Santa Sede e Stato italiano"},{"id":"L021-OPEN-09","lesson":"021","sourcePage":32,"sourceNumber":"09","prompt":"gli organi amministrativi del SCV"},{"id":"L021-OPEN-10","lesson":"021","sourcePage":32,"sourceNumber":"10","prompt":"significato di Santa Sede"},{"id":"L021-OPEN-11","lesson":"021","sourcePage":32,"sourceNumber":"11","prompt":"trattamento fiscale di favore"},{"id":"L022-OPEN-11","lesson":"022","sourcePage":34,"sourceNumber":"11","prompt":"la cittadinanza vaticana"},{"id":"L022-OPEN-12","lesson":"022","sourcePage":34,"sourceNumber":"12","prompt":"SCV=Stato enclave"},{"id":"L023-OPEN-01","lesson":"023","sourcePage":35,"sourceNumber":"01","prompt":"gli enti delle confessioni religiose"},{"id":"L023-OPEN-02","lesson":"023","sourcePage":35,"sourceNumber":"02","prompt":"il riconoscimento degli enti"},{"id":"L023-OPEN-03","lesson":"023","sourcePage":35,"sourceNumber":"03","prompt":"CEI"},{"id":"L030-OPEN-11","lesson":"030","sourcePage":43,"sourceNumber":"11","prompt":"l'insegnamento di religioni diverse da quella cattolica"},{"id":"L030-OPEN-12","lesson":"030","sourcePage":43,"sourceNumber":"12","prompt":"l'insegnamento della religione a scuola"},{"id":"L032-OPEN-11","lesson":"032","sourcePage":45,"sourceNumber":"11","prompt":"il matrimonio concordatario"},{"id":"L032-OPEN-12","lesson":"032","sourcePage":45,"sourceNumber":"12","prompt":"la trascrizione nel matrimonio concordatario"},{"id":"L032-OPEN-13","lesson":"032","sourcePage":45,"sourceNumber":"13","prompt":"la trascrizione tardiva"},{"id":"L032-OPEN-14","lesson":"032","sourcePage":45,"sourceNumber":"14","prompt":"il matrimonio in periculo mortis"},{"id":"L033-OPEN-01","lesson":"033","sourcePage":46,"sourceNumber":"01","prompt":"il procedimento canonico di nullità della sentenza"},{"id":"L036-OPEN-11","lesson":"036","sourcePage":50,"sourceNumber":"11","prompt":"la delibazione delle sentenz eecclesiastiche"},{"id":"L040-OPEN-11","lesson":"040","sourcePage":54,"sourceNumber":"11","prompt":"l'assistenza religiosa per gli appartenenti alle Forze armate"},{"id":"L044-OPEN-11","lesson":"044","sourcePage":58,"sourceNumber":"11","prompt":"la macellazione rituale per motivi di culto"},{"id":"L045-OPEN-01","lesson":"045","sourcePage":59,"sourceNumber":"01","prompt":"le ONLUS"},{"id":"L046-OPEN-11","lesson":"046","sourcePage":61,"sourceNumber":"11","prompt":"la Cedu"},{"id":"L048-OPEN-11","lesson":"048","sourcePage":63,"sourceNumber":"11","prompt":"la Santa Sede e la cooperazione internazionale"}]};
+  </script>
+  <script>
+(() => {
+  "use strict";
+
+  const bank = window.QUESTION_BANK;
+  const app = document.querySelector("#app");
+  const storageKey = "ius-exam-simulator-v1";
+  const activeKey = "ius-exam-active-v1";
+  const modeLabels = {
+    mixed: "Percorso misto",
+    ordered: "Ordine del PDF",
+    random: "Ordine casuale",
+  };
+  const rubricLabels = [
+    "Assente o fuori tema",
+    "Molto incompleta",
+    "Parziale",
+    "Adeguata",
+    "Completa e precisa",
+    "Eccellente",
+  ];
+
+  let timerId = null;
+  let activeExam = null;
+  let currentResult = null;
+
+  function defaultProgress() {
+    return {
+      closedCursor: 0,
+      openCursor: 0,
+      attempts: 0,
+      bestScore: 0,
+      seenClosed: {},
+      seenOpen: {},
+      lastSignature: "",
+      history: [],
+    };
+  }
+
+  function loadProgress() {
+    try {
+      return { ...defaultProgress(), ...JSON.parse(localStorage.getItem(storageKey)) };
+    } catch {
+      return defaultProgress();
+    }
+  }
+
+  function saveProgress(progress) {
+    localStorage.setItem(storageKey, JSON.stringify(progress));
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function shuffle(items) {
+    const result = [...items];
+    for (let index = result.length - 1; index > 0; index -= 1) {
+      const target = Math.floor(Math.random() * (index + 1));
+      [result[index], result[target]] = [result[target], result[index]];
+    }
+    return result;
+  }
+
+  function circularSlice(items, start, count) {
+    return Array.from({ length: count }, (_, offset) => items[(start + offset) % items.length]);
+  }
+
+  function leastSeenSample(items, count, seen, excludedIds = new Set()) {
+    const available = items.filter((item) => !excludedIds.has(item.id));
+    const grouped = new Map();
+    available.forEach((item) => {
+      const times = seen[item.id] || 0;
+      if (!grouped.has(times)) grouped.set(times, []);
+      grouped.get(times).push(item);
+    });
+
+    const selected = [];
+    [...grouped.keys()].sort((a, b) => a - b).forEach((times) => {
+      if (selected.length >= count) return;
+      selected.push(...shuffle(grouped.get(times)).slice(0, count - selected.length));
+    });
+    return selected;
+  }
+
+  function buildSelection(mode, progress) {
+    let closed;
+    let open;
+
+    if (mode === "ordered") {
+      closed = circularSlice(bank.closed, progress.closedCursor, 10);
+      open = circularSlice(bank.open, progress.openCursor, 2);
+      progress.closedCursor = (progress.closedCursor + 10) % bank.closed.length;
+      progress.openCursor = (progress.openCursor + 2) % bank.open.length;
+    } else if (mode === "random") {
+      closed = leastSeenSample(bank.closed, 10, progress.seenClosed);
+      open = leastSeenSample(bank.open, 2, progress.seenOpen);
+    } else {
+      const orderedClosed = circularSlice(bank.closed, progress.closedCursor, 5);
+      const orderedOpen = circularSlice(bank.open, progress.openCursor, 1);
+      const excludedClosed = new Set(orderedClosed.map((item) => item.id));
+      const excludedOpen = new Set(orderedOpen.map((item) => item.id));
+      closed = shuffle([
+        ...orderedClosed,
+        ...leastSeenSample(bank.closed, 5, progress.seenClosed, excludedClosed),
+      ]);
+      open = shuffle([
+        ...orderedOpen,
+        ...leastSeenSample(bank.open, 1, progress.seenOpen, excludedOpen),
+      ]);
+      progress.closedCursor = (progress.closedCursor + 5) % bank.closed.length;
+      progress.openCursor = (progress.openCursor + 1) % bank.open.length;
+    }
+
+    const signature = [...closed, ...open].map((item) => item.id).join("|");
+    if (signature === progress.lastSignature && mode !== "ordered") {
+      return buildSelection(mode, progress);
+    }
+    progress.lastSignature = signature;
+    closed.forEach((item) => {
+      progress.seenClosed[item.id] = (progress.seenClosed[item.id] || 0) + 1;
+    });
+    open.forEach((item) => {
+      progress.seenOpen[item.id] = (progress.seenOpen[item.id] || 0) + 1;
+    });
+    return { closed, open };
+  }
+
+  function startExam(mode, minutes) {
+    const progress = loadProgress();
+    const selection = buildSelection(mode, progress);
+    saveProgress(progress);
+
+    activeExam = {
+      id: Date.now(),
+      mode,
+      minutes,
+      remainingSeconds: minutes * 60,
+      startedAt: new Date().toISOString(),
+      closedIds: selection.closed.map((item) => item.id),
+      openIds: selection.open.map((item) => item.id),
+      closedAnswers: {},
+      openAnswers: {},
+    };
+    localStorage.setItem(activeKey, JSON.stringify(activeExam));
+    renderExam();
+  }
+
+  function getQuestion(id, type) {
+    return bank[type].find((question) => question.id === id);
+  }
+
+  function renderHome() {
+    stopTimer();
+    activeExam = null;
+    currentResult = null;
+    localStorage.removeItem(activeKey);
+    const progress = loadProgress();
+    const closedSeen = Object.keys(progress.seenClosed).length;
+    const openSeen = Object.keys(progress.seenOpen).length;
+
+    app.innerHTML = `
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Simulatore completo</span>
+          <h1>Preparati con una prova sempre diversa.</h1>
+          <p class="hero-copy">
+            Dieci domande a risposta unica, due quesiti aperti e una banca che
+            ruota progressivamente tutto il materiale del PDF. Il voto finale è
+            espresso in trentesimi.
+          </p>
+          <span class="source-badge">Materiale sorgente: Diritto ecclesiastico, 36 lezioni</span>
+        </div>
+
+        <form class="start-panel" id="start-form">
+          <span class="eyebrow">Nuova simulazione</span>
+          <h2>Imposta la prova</h2>
+          <div class="field">
+            <label for="exam-mode">Ordine delle domande</label>
+            <select id="exam-mode" name="mode">
+              <option value="mixed">Misto: PDF + casuale</option>
+              <option value="ordered">Sequenziale: ordine del PDF</option>
+              <option value="random">Casuale: priorità alle meno viste</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="exam-time">Tempo disponibile</label>
+            <select id="exam-time" name="minutes">
+              <option value="45">45 minuti</option>
+              <option value="60">60 minuti</option>
+              <option value="30">30 minuti</option>
+              <option value="0">Senza limite</option>
+            </select>
+          </div>
+          <button class="primary-button wide" type="submit">Inizia la prova</button>
+          <div class="score-key" aria-label="Schema del punteggio">
+            <div><strong>20</strong><span>quiz</span></div>
+            <div><strong>10</strong><span>aperte</span></div>
+            <div><strong>18</strong><span>sufficienza</span></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Statistiche">
+        <article class="stat-card"><span>Prove completate</span><strong>${progress.attempts}</strong></article>
+        <article class="stat-card"><span>Miglior voto</span><strong>${progress.bestScore}/30</strong></article>
+        <article class="stat-card"><span>Chiuse incontrate</span><strong>${closedSeen}/240</strong></article>
+        <article class="stat-card"><span>Aperte incontrate</span><strong>${openSeen}/68</strong></article>
+      </section>
+    `;
+
+    document.querySelector("#start-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      startExam(form.get("mode"), Number(form.get("minutes")));
+    });
+    app.focus();
+  }
+
+  function renderClosedQuestion(question, index) {
+    const saved = activeExam.closedAnswers[question.id];
+    return `
+      <article class="question-card" id="question-${index + 1}">
+        <div class="question-label">
+          <span>Domanda ${index + 1} di 10</span>
+          <span class="lesson-pill">Lezione ${question.lesson}</span>
+        </div>
+        <h3>${escapeHtml(question.prompt)}</h3>
+        <div class="options">
+          ${question.options.map((option, optionIndex) => `
+            <label class="option">
+              <input
+                type="radio"
+                name="${escapeHtml(question.id)}"
+                value="${optionIndex}"
+                data-question-id="${escapeHtml(question.id)}"
+                ${Number(saved) === optionIndex ? "checked" : ""}
+              >
+              <span>${escapeHtml(option)}</span>
+            </label>
+          `).join("")}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderOpenQuestion(question, index) {
+    const number = index + 11;
+    const saved = activeExam.openAnswers[question.id] || "";
+    return `
+      <article class="question-card" id="question-${number}">
+        <div class="question-label">
+          <span>Domanda aperta ${index + 1} di 2</span>
+          <span class="lesson-pill">Lezione ${question.lesson}</span>
+        </div>
+        <h3>${escapeHtml(question.prompt)}</h3>
+        <textarea
+          class="open-textarea"
+          data-open-id="${escapeHtml(question.id)}"
+          maxlength="5000"
+          placeholder="Sviluppa la risposta richiamando definizioni, fonti e collegamenti pertinenti..."
+        >${escapeHtml(saved)}</textarea>
+        <p class="text-counter"><span>${saved.length}</span> caratteri</p>
+      </article>
+    `;
+  }
+
+  function renderExam() {
+    currentResult = null;
+    const closed = activeExam.closedIds.map((id) => getQuestion(id, "closed"));
+    const open = activeExam.openIds.map((id) => getQuestion(id, "open"));
+
+    app.innerHTML = `
+      <div class="exam-shell">
+        <aside class="exam-sidebar">
+          <span class="eyebrow">Prova in corso</span>
+          <h2>${modeLabels[activeExam.mode]}</h2>
+          <p class="exam-meta">10 chiuse · 2 aperte · 30 punti</p>
+          <div class="timer" id="timer">
+            <span>Tempo</span>
+            <strong id="timer-value">${formatTime(activeExam.remainingSeconds)}</strong>
+          </div>
+          <nav class="question-map" aria-label="Navigazione domande">
+            ${Array.from({ length: 12 }, (_, index) => `
+              <button type="button" data-target="question-${index + 1}">${index + 1}</button>
+            `).join("")}
+          </nav>
+        </aside>
+
+        <section class="exam-main">
+          <div class="exam-heading">
+            <div>
+              <span class="eyebrow">Sessione ${new Date(activeExam.startedAt).toLocaleDateString("it-IT")}</span>
+              <h1>La tua prova</h1>
+            </div>
+            <span class="progress-copy" id="progress-copy">0 risposte su 12</span>
+          </div>
+
+          <form id="exam-form">
+            ${closed.map(renderClosedQuestion).join("")}
+            ${open.map(renderOpenQuestion).join("")}
+            <div class="submit-bar">
+              <p>Controlla le risposte: dopo la consegna vedrai la correzione completa.</p>
+              <button class="primary-button" type="submit">Consegna la prova</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    `;
+
+    document.querySelectorAll("input[type=radio]").forEach((input) => {
+      input.addEventListener("change", (event) => {
+        activeExam.closedAnswers[event.target.dataset.questionId] = Number(event.target.value);
+        persistActiveExam();
+        updateExamProgress();
+      });
+    });
+
+    document.querySelectorAll(".open-textarea").forEach((textarea) => {
+      textarea.addEventListener("input", (event) => {
+        activeExam.openAnswers[event.target.dataset.openId] = event.target.value;
+        event.target.closest(".question-card").querySelector(".text-counter span").textContent = event.target.value.length;
+        persistActiveExam();
+        updateExamProgress();
+      });
+    });
+
+    document.querySelectorAll(".question-map button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelector(`#${button.dataset.target}`).scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelector("#exam-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const answeredClosed = Object.keys(activeExam.closedAnswers).length;
+      const answeredOpen = Object.values(activeExam.openAnswers).filter((value) => value.trim()).length;
+      if (answeredClosed < 10 || answeredOpen < 2) {
+        const missing = 12 - answeredClosed - answeredOpen;
+        if (!window.confirm(`Mancano ${missing} risposte. Vuoi consegnare comunque?`)) return;
+      }
+      submitExam(false);
+    });
+
+    updateExamProgress();
+    startTimer();
+    app.focus();
+  }
+
+  function persistActiveExam() {
+    localStorage.setItem(activeKey, JSON.stringify(activeExam));
+  }
+
+  function updateExamProgress() {
+    const closedCount = Object.keys(activeExam.closedAnswers).length;
+    const openCount = Object.values(activeExam.openAnswers).filter((value) => value.trim()).length;
+    document.querySelector("#progress-copy").textContent = `${closedCount + openCount} risposte su 12`;
+    document.querySelectorAll(".question-map button").forEach((button, index) => {
+      const answered = index < 10
+        ? activeExam.closedAnswers[activeExam.closedIds[index]] !== undefined
+        : Boolean((activeExam.openAnswers[activeExam.openIds[index - 10]] || "").trim());
+      button.classList.toggle("answered", answered);
+    });
+  }
+
+  function formatTime(totalSeconds) {
+    if (!activeExam || activeExam.minutes === 0) return "∞";
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  }
+
+  function startTimer() {
+    stopTimer();
+    if (activeExam.minutes === 0) return;
+    timerId = window.setInterval(() => {
+      activeExam.remainingSeconds -= 1;
+      const timer = document.querySelector("#timer");
+      const value = document.querySelector("#timer-value");
+      if (!timer || !value) return;
+      value.textContent = formatTime(activeExam.remainingSeconds);
+      timer.classList.toggle("danger", activeExam.remainingSeconds <= 300);
+      if (activeExam.remainingSeconds % 10 === 0) persistActiveExam();
+      if (activeExam.remainingSeconds <= 0) submitExam(true);
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerId) window.clearInterval(timerId);
+    timerId = null;
+  }
+
+  function submitExam(autoSubmitted) {
+    stopTimer();
+    localStorage.removeItem(activeKey);
+    const closed = activeExam.closedIds.map((id) => getQuestion(id, "closed"));
+    const correctCount = closed.filter(
+      (question) => activeExam.closedAnswers[question.id] === question.correct,
+    ).length;
+
+    currentResult = {
+      exam: activeExam,
+      correctCount,
+      closedScore: correctCount * 2,
+      openScores: [0, 0],
+      autoSubmitted,
+      historyId: activeExam.id,
+    };
+
+    const progress = loadProgress();
+    progress.attempts += 1;
+    progress.history.unshift({
+      id: currentResult.historyId,
+      date: new Date().toISOString(),
+      mode: activeExam.mode,
+      score: currentResult.closedScore,
+      correctCount,
+    });
+    progress.history = progress.history.slice(0, 20);
+    progress.bestScore = Math.max(progress.bestScore, currentResult.closedScore);
+    saveProgress(progress);
+    renderResults();
+  }
+
+  function totalScore() {
+    return currentResult.closedScore + currentResult.openScores.reduce((sum, value) => sum + value, 0);
+  }
+
+  function updateStoredResult() {
+    const progress = loadProgress();
+    const entry = progress.history.find((item) => item.id === currentResult.historyId);
+    if (entry) entry.score = totalScore();
+    progress.bestScore = Math.max(progress.bestScore, totalScore());
+    saveProgress(progress);
+  }
+
+  function renderResults() {
+    const score = totalScore();
+    const passed = score >= bank.metadata.passScore;
+    const openQuestions = currentResult.exam.openIds.map((id) => getQuestion(id, "open"));
+    const openScore = currentResult.openScores.reduce((sum, value) => sum + value, 0);
+
+    app.innerHTML = `
+      <section class="results-hero">
+        <div class="score-ring" id="score-ring" style="--score-angle:${score * 12}deg">
+          <div class="score-value"><strong id="total-score">${score}</strong><span>su 30</span></div>
+        </div>
+        <div class="results-copy">
+          <span class="status-pill ${passed ? "pass" : "fail"}" id="status-pill">${passed ? "Prova superata" : "Da riprovare"}</span>
+          <h1 id="result-title">${passed ? "Obiettivo raggiunto." : "La base c'è, continuiamo."}</h1>
+          <p>
+            Hai risposto correttamente a ${currentResult.correctCount} domande chiuse su 10.
+            Assegna ora da 0 a 5 punti a ciascuna risposta aperta usando la griglia proposta:
+            il voto finale si aggiornerà subito.
+          </p>
+        </div>
+      </section>
+
+      <section class="result-grid">
+        <article class="result-card"><span>Risposte corrette</span><strong>${currentResult.correctCount}/10</strong></article>
+        <article class="result-card"><span>Punti quiz</span><strong>${currentResult.closedScore}/20</strong></article>
+        <article class="result-card"><span>Punti aperte</span><strong id="open-score">${openScore}/10</strong></article>
+      </section>
+
+      <div class="section-heading">
+        <span class="eyebrow">Autovalutazione</span>
+        <h2>Domande aperte</h2>
+      </div>
+
+      ${openQuestions.map((question, index) => `
+        <article class="open-review">
+          <span class="eyebrow">Aperta ${index + 1} · Lezione ${question.lesson}</span>
+          <h3>${escapeHtml(question.prompt)}</h3>
+          <div class="answer-box">${escapeHtml(currentResult.exam.openAnswers[question.id] || "Nessuna risposta inserita.")}</div>
+          <div class="rubric" data-rubric="${index}">
+            ${rubricLabels.map((label, points) => `
+              <button
+                type="button"
+                data-points="${points}"
+                title="${escapeHtml(label)}"
+                class="${currentResult.openScores[index] === points ? "selected" : ""}"
+              >${points}</button>
+            `).join("")}
+          </div>
+          <p class="rubric-note" id="rubric-note-${index}">
+            <strong>${currentResult.openScores[index]} ${currentResult.openScores[index] === 1 ? "punto" : "punti"}:</strong>
+            ${rubricLabels[currentResult.openScores[index]]}
+          </p>
+        </article>
+      `).join("")}
+
+      <div class="result-actions">
+        <button class="primary-button" id="new-exam" type="button">Genera un'altra prova</button>
+        <button class="secondary-button" id="review-closed" type="button">Rivedi le risposte chiuse</button>
+        <button class="secondary-button" id="print-result" type="button">Stampa risultato</button>
+        <button class="secondary-button" id="back-home" type="button">Torna alla home</button>
+      </div>
+    `;
+
+    document.querySelectorAll(".rubric").forEach((rubric) => {
+      rubric.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        const index = Number(rubric.dataset.rubric);
+        const points = Number(button.dataset.points);
+        currentResult.openScores[index] = points;
+        rubric.querySelectorAll("button").forEach((item) => item.classList.toggle("selected", item === button));
+        document.querySelector(`#rubric-note-${index}`).innerHTML =
+          `<strong>${points} ${points === 1 ? "punto" : "punti"}:</strong> ${rubricLabels[points]}`;
+        updateResultSummary();
+        updateStoredResult();
+      });
+    });
+
+    document.querySelector("#new-exam").addEventListener("click", () => {
+      startExam(currentResult.exam.mode, currentResult.exam.minutes);
+    });
+    document.querySelector("#review-closed").addEventListener("click", renderClosedReview);
+    document.querySelector("#print-result").addEventListener("click", () => window.print());
+    document.querySelector("#back-home").addEventListener("click", renderHome);
+    app.focus();
+  }
+
+  function updateResultSummary() {
+    const score = totalScore();
+    const passed = score >= bank.metadata.passScore;
+    document.querySelector("#total-score").textContent = score;
+    document.querySelector("#open-score").textContent =
+      `${currentResult.openScores.reduce((sum, value) => sum + value, 0)}/10`;
+    document.querySelector("#score-ring").style.setProperty("--score-angle", `${score * 12}deg`);
+    const status = document.querySelector("#status-pill");
+    status.textContent = passed ? "Prova superata" : "Da riprovare";
+    status.className = `status-pill ${passed ? "pass" : "fail"}`;
+    document.querySelector("#result-title").textContent =
+      passed ? "Obiettivo raggiunto." : "La base c'è, continuiamo.";
+  }
+
+  function renderClosedReview() {
+    const questions = currentResult.exam.closedIds.map((id) => getQuestion(id, "closed"));
+    app.innerHTML = `
+      <div class="exam-heading">
+        <div>
+          <span class="eyebrow">Correzione dettagliata</span>
+          <h1>Risposte chiuse</h1>
+        </div>
+        <span class="progress-copy">${currentResult.correctCount} corrette su 10</span>
+      </div>
+      ${questions.map((question, index) => {
+        const selected = currentResult.exam.closedAnswers[question.id];
+        const isCorrect = selected === question.correct;
+        return `
+          <article class="question-card ${isCorrect ? "correct" : "incorrect"}">
+            <div class="question-label">
+              <span>Domanda ${index + 1}</span>
+              <span class="lesson-pill">Lezione ${question.lesson}</span>
+            </div>
+            <h3>${escapeHtml(question.prompt)}</h3>
+            <div class="options">
+              ${question.options.map((option, optionIndex) => {
+                const classes = [
+                  "option",
+                  optionIndex === question.correct ? "correct-answer" : "",
+                  optionIndex === selected && !isCorrect ? "wrong-answer" : "",
+                ].filter(Boolean).join(" ");
+                return `<div class="${classes}"><span>${String.fromCharCode(65 + optionIndex)}.</span><span>${escapeHtml(option)}</span></div>`;
+              }).join("")}
+            </div>
+            <div class="review-answer ${isCorrect ? "correct" : "incorrect"}">
+              ${isCorrect
+                ? "Risposta corretta: +2 punti."
+                : `Risposta corretta: ${String.fromCharCode(65 + question.correct)}. ${escapeHtml(question.options[question.correct])}`}
+            </div>
+          </article>
+        `;
+      }).join("")}
+      <div class="result-actions">
+        <button class="primary-button" id="back-results" type="button">Torna al risultato</button>
+      </div>
+    `;
+    document.querySelector("#back-results").addEventListener("click", renderResults);
+    app.focus();
+  }
+
+  function restoreActiveExam() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(activeKey));
+      if (!saved || !saved.closedIds || !saved.openIds) return false;
+      activeExam = saved;
+      renderExam();
+      return true;
+    } catch {
+      localStorage.removeItem(activeKey);
+      return false;
+    }
+  }
+
+  document.querySelector("#home-link").addEventListener("click", (event) => {
+    event.preventDefault();
+    if (activeExam && !currentResult) {
+      if (!window.confirm("La prova in corso verrà chiusa. Tornare alla pagina iniziale?")) return;
+    }
+    renderHome();
+  });
+
+  const infoDialog = document.querySelector("#info-dialog");
+  document.querySelector("#info-button").addEventListener("click", () => infoDialog.showModal());
+  document.querySelector("#close-info").addEventListener("click", () => infoDialog.close());
+
+  if (!restoreActiveExam()) renderHome();
+})();
+
+  </script>
+</body>
+</html>
+
